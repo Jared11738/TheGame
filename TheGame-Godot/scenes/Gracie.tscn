@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3 uid="uid://bpb7eba7alvom"]
+
+[ext_resource type="Texture2D" uid="uid://c6immkv42s7y0" path="res://assets/sprites/gracie.png" id="1_e42cv"]
+[ext_resource type="Script" uid="uid://b8s045n8t3ahr" path="res://scripts/gracie.gd" id="2_eo33a"]
+[ext_resource type="PackedScene" uid="uid://pubmbq51dwug" path="res://assets/dialouge/dialouge.tscn" id="3_ulgqb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cov6q"]
+size = Vector2(19.150002, 23.125002)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e42cv"]
+radius = 24.005207
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e42cv"]
+atlas = ExtResource("1_e42cv")
+region = Rect2(0, 24, 19, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo33a"]
+atlas = ExtResource("1_e42cv")
+region = Rect2(20, 24, 19, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulgqb"]
+atlas = ExtResource("1_e42cv")
+region = Rect2(0, 0, 19, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs58s"]
+atlas = ExtResource("1_e42cv")
+region = Rect2(20, 0, 19, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ctuhv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e42cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eo33a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulgqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs58s")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 5.0
+}]
+
+[node name="Gracie" type="CharacterBody2D"]
+position = Vector2(-9.999996, -115.999985)
+scale = Vector2(10, 10)
+script = ExtResource("2_eo33a")
+metadata/_custom_type_script = "uid://damde272dj8ub"
+
+[node name="CollisionObject2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObject2D"]
+position = Vector2(0.12500077, -0.13750172)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_cov6q")
+
+[node name="dialouge" parent="." instance=ExtResource("3_ulgqb")]
+offset_left = 35.2
+offset_top = 1.5999985
+offset_right = 35.2
+offset_bottom = 1.5999985
+
+[node name="chat_detection_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection_area"]
+shape = SubResource("CircleShape2D_e42cv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ctuhv")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.02299728
+
+[connection signal="dialouge_finish" from="dialouge" to="." method="_on_dialouge_dialouge_finish"]
+[connection signal="body_entered" from="chat_detection_area" to="." method="_on_chat_detection_area_body_entered"]
+[connection signal="body_exited" from="chat_detection_area" to="." method="_on_chat_detection_area_body_exited"]

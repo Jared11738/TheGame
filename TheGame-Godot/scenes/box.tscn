@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://bi5hti7ohb7hc"]
+
+[ext_resource type="Texture2D" uid="uid://dj8fbsvw1ekc5" path="res://assets/sprites/box.png" id="1_kgrdy"]
+[ext_resource type="Script" uid="uid://c1gmgynvnfmym" path="res://scripts/box.gd" id="1_ks2v0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_telwu"]
+radius = 10.8074045
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ks2v0"]
+size = Vector2(13.900002, 14.200002)
+
+[node name="box" type="CharacterBody2D"]
+scale = Vector2(10, 10)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_ks2v0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_kgrdy")
+
+[node name="chat_detection_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection_area"]
+shape = SubResource("CircleShape2D_telwu")
+
+[node name="CollisionObject2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionObject2D"]
+position = Vector2(-0.049999896, 0.2000002)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_ks2v0")

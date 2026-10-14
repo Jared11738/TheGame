@@ -1,0 +1,85 @@
+[gd_scene load_steps=11 format=3 uid="uid://d2now7w7hc6i2"]
+
+[ext_resource type="Script" uid="uid://doh6bm2ggkxys" path="res://scripts/level.gd" id="1_lw0ou"]
+[ext_resource type="Texture2D" uid="uid://b2shawsx78ah0" path="res://assets/sprites/pathsprite.png" id="1_sexbm"]
+[ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="2_lw0ou"]
+[ext_resource type="PackedScene" uid="uid://bexxtt3a56g85" path="res://scenes/door.tscn" id="3_amq2k"]
+[ext_resource type="Texture2D" uid="uid://d04e86s01w3cu" path="res://assets/sprites/buildings.png" id="5_amq2k"]
+[ext_resource type="PackedScene" uid="uid://b2mlv8pw6xjqp" path="res://scenes/evilguy.tscn" id="6_ts3nq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ts3nq"]
+texture = ExtResource("1_sexbm")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_y4b8l"]
+sources/0 = SubResource("TileSetAtlasSource_ts3nq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y4b8l"]
+texture = ExtResource("5_amq2k")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7k738"]
+sources/0 = SubResource("TileSetAtlasSource_y4b8l")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_lw0ou")
+
+[node name="TileMap" type="TileMap" parent="."]
+scale = Vector2(10, 10)
+tile_set = SubResource("TileSet_y4b8l")
+format = 2
+layer_0/tile_data = PackedInt32Array(262136, 0, 0, 262137, 0, 0, 262138, 0, 0, 262139, 0, 0, 262140, 0, 0, 262141, 0, 0, 262142, 0, 0, 196608, 0, 0, 196609, 0, 0, 196610, 0, 0, 196611, 0, 0, 196612, 0, 0, 196613, 0, 0, 196614, 0, 0, 196615, 0, 0, 196616, 0, 0, 131080, 0, 0, 65544, 0, 0, 8, 65536, 0, -65528, 65536, 0, -131064, 131072, 0, -196600, 0, 0, -262136, 0, 0, -327672, 0, 0, -327673, 0, 0, -327674, 0, 0, -327675, 0, 0, -327676, 0, 0, -327677, 0, 0, -327678, 0, 0, -327679, 0, 0, -327680, 0, 0, -262145, 0, 0, -262146, 0, 0, -262147, 0, 0, -262148, 0, 0, -262149, 0, 0, -262150, 0, 0, -262151, 0, 0, -196615, 0, 0, -196616, 0, 0, -262152, 0, 0, -131080, 0, 0, -65544, 131072, 0, -8, 65536, 0, 65528, 65536, 0, 131064, 131072, 805306368, 196600, 0, 0, 65529, 65536, 0, -7, 65536, 0, -6, 65536, 0, -5, 65536, 0, -4, 65536, 0, -3, 65536, 0, -2, 65536, 0, -1, 65536, 0, -65536, 65536, 0, -65535, 65536, 0, -65534, 65536, 0, -65533, 65536, 0, -65532, 65536, 0, -65531, 65536, 0, -65530, 65536, 0, -65529, 65536, 0, 7, 65536, 0, 6, 65536, 0, 5, 65536, 0, 4, 65536, 0, 3, 65536, 0, 2, 65536, 0, 1, 65536, 0, 0, 65536, 0, 65535, 65536, 0, 65534, 65536, 0, 65533, 65536, 0, 65532, 65536, 0, 65531, 65536, 0, 65530, 65536, 0, -65543, 131072, 0, -65542, 131072, 0, -65541, 131072, 0, -65540, 131072, 0, -65539, 131072, 0, -65538, 131072, 0, -65537, 131072, 0, -131072, 131072, 0, -131071, 131072, 0, -131070, 131072, 0, -131069, 131072, 0, -131068, 131072, 0, -131067, 131072, 0, -131066, 131072, 0, -131065, 131072, 0, 131065, 131072, 805306368, 131066, 131072, 805306368, 131067, 131072, 805306368, 131068, 131072, 805306368, 131069, 131072, 805306368, 131070, 131072, 805306368, 131071, 131072, 805306368, 65536, 131072, 805306368, 65537, 131072, 805306368, 65538, 131072, 805306368, 65539, 131072, 805306368, 65540, 131072, 805306368, 65541, 131072, 805306368, 65542, 131072, 805306368, 65543, 131072, 805306368, -131079, 0, 0, -131078, 0, 0, -131077, 0, 0, -131076, 0, 0, -131075, 0, 0, -131074, 0, 0, -131073, 0, 0, -196608, 0, 0, -262144, 0, 0, -262143, 0, 0, -262142, 0, 0, -262141, 0, 0, -262140, 0, 0, -262139, 0, 0, -262138, 0, 0, -262137, 0, 0, -196601, 0, 0, -196602, 0, 0, -196603, 0, 0, -196604, 0, 0, -196605, 0, 0, -196606, 0, 0, -196607, 0, 0, -196609, 0, 0, -196610, 0, 0, -196611, 0, 0, -196612, 0, 0, -196613, 0, 0, -196614, 0, 0, 196601, 0, 0, 196602, 0, 0, 196603, 0, 0, 196604, 0, 0, 196605, 0, 0, 196606, 0, 0, 196607, 0, 0, 131072, 0, 0, 131078, 0, 0, 131079, 0, 0, 131077, 0, 0, 131076, 0, 0, 131075, 0, 0, 131074, 0, 0, 131073, 0, 0, 327672, 0, 0, 327673, 0, 0, 327674, 0, 0, 327675, 0, 0, 327676, 0, 0, 327677, 0, 0, 327678, 0, 0, 327679, 0, 0, 262144, 0, 0, 262145, 0, 0, 262146, 0, 0, 262147, 0, 0, 262148, 0, 0, 262149, 0, 0, 262150, 0, 0, 262151, 0, 0, 262152, 0, 0, 262143, 0, 0)
+
+[node name="TileMap2" type="TileMap" parent="."]
+scale = Vector2(10, 10)
+tile_set = SubResource("TileSet_7k738")
+format = 2
+layer_0/tile_data = PackedInt32Array(-196614, 0, 0, -131078, 0, 1, -196613, 65536, 0, -131077, 65536, 1, -196612, 131072, 0, -131076, 131072, 1)
+
+[node name="round fella" parent="." instance=ExtResource("2_lw0ou")]
+position = Vector2(-1054, 118)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(3, -651)
+polygon = PackedVector2Array(-38, -15, -1162, 2, -1159, 396, -1518, 396, -1521, 901, -1168, 898, -1153, 1300, 1143, 1303, 1151, 905, 1473, 892, 1506, 310, 1155, 313, 1152, 5, 51, -9, 969, -509, 2114, -357, 1877, 1420, 1038, 2048, -757, 1731, -1935, 1546, -2038, 284, -1670, -583, 25, -734)
+
+[node name="Doors" type="Node" parent="."]
+
+[node name="Door_W" parent="Doors" instance=ExtResource("3_amq2k")]
+position = Vector2(-1651, -344)
+destination_level_tag = "room_left"
+destination_door_tag = "S"
+
+[node name="Spawn" parent="Doors/Door_W" index="1"]
+position = Vector2(712, 351)
+
+[node name="Door_E" parent="Doors" instance=ExtResource("3_amq2k")]
+position = Vector2(1148, -365)
+destination_level_tag = "room_right"
+destination_door_tag = "S"
+
+[node name="Spawn" parent="Doors/Door_E" index="1"]
+position = Vector2(-83, 356)
+
+[node name="evilguy" parent="." instance=ExtResource("6_ts3nq")]
+
+[editable path="Doors/Door_W"]
+[editable path="Doors/Door_E"]

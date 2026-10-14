@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://pubmbq51dwug"]
+
+[ext_resource type="Texture2D" uid="uid://dmh0t7h6n7806" path="res://assets/sprites/textbox.png" id="1_31vge"]
+[ext_resource type="Script" uid="uid://b45e02ln5b06w" path="res://assets/dialouge/dialouge.gd" id="1_puc6h"]
+
+[node name="dialouge" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_puc6h")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -38.0
+offset_right = 18.0
+offset_bottom = -5.0
+texture = ExtResource("1_31vge")
+metadata/_edit_group_ = true
+
+[node name="Name" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 1.9999999
+offset_right = 64.49999
+offset_bottom = 40.0
+scale = Vector2(0.4, 0.4)
+text = "Name:"
+
+[node name="Text" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 2.25
+offset_top = 7.5
+offset_right = 103.08333
+offset_bottom = 94.99999
+scale = Vector2(0.3, 0.3)
+text = "Helo"

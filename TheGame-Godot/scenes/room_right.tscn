@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://e406bs7x54h2"]
+
+[ext_resource type="Script" uid="uid://doh6bm2ggkxys" path="res://scripts/level.gd" id="1_7x2t7"]
+[ext_resource type="Texture2D" uid="uid://b2shawsx78ah0" path="res://assets/sprites/pathsprite.png" id="1_wwb0e"]
+[ext_resource type="PackedScene" uid="uid://bexxtt3a56g85" path="res://scenes/door.tscn" id="2_p3un3"]
+[ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="3_mwn8h"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p3un3"]
+texture = ExtResource("1_wwb0e")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mwn8h"]
+sources/0 = SubResource("TileSetAtlasSource_p3un3")
+
+[node name="room_right" type="Node2D"]
+script = ExtResource("1_7x2t7")
+
+[node name="TileMap" type="TileMap" parent="."]
+scale = Vector2(10, 10)
+tile_set = SubResource("TileSet_mwn8h")
+format = 2
+layer_0/tile_data = PackedInt32Array(393212, 65536, 0, 458748, 65536, 0, 458749, 65536, 0, 458750, 65536, 0, 458751, 65536, 0, 393216, 65536, 0, 327680, 65536, 0, 262144, 65536, 0, 196608, 65536, 0, 131072, 65536, 0, 65536, 65536, 0, 0, 65536, 0, -65536, 65536, 0, 393213, 65536, 0, 393214, 65536, 0, 393215, 65536, 0, 327676, 0, 0, 327677, 0, 0, 327678, 0, 0, 327679, 131072, 1610612736, 262143, 131072, 1610612736, 262142, 0, 0, 262141, 0, 0, 262140, 0, 0, 196604, 0, 0, 196605, 0, 0, 196606, 0, 0, 196607, 131072, 1610612736, 131071, 131072, 1610612736, 131070, 0, 0, 131069, 0, 0, 65532, 0, 0, 65533, 0, 0, -3, 0, 0, -2, 0, 0, 65534, 0, 0, 131068, 0, 0, 65535, 131072, 1610612736, -1, 131072, 1610612736, -4, 0, 0, -65540, 65536, 0, -65539, 65536, 0, -65538, 65536, 0, -65537, 65536, 0, -131072, 65536, 0, -196608, 65536, 0, -131073, 65536, 0, -131074, 65536, 0, -131075, 65536, 0, -131076, 65536, 0, 458754, 0, 0, 393218, 0, 0, 327682, 0, 0, 262146, 0, 0, 196610, 0, 0, 131074, 0, 0, 65538, 0, 0, 65537, 131072, 1342177280, 1, 131072, 1342177280, -65534, 0, 0, 2, 0, 0, -131070, 0, 0, -196606, 0, 0, -262142, 0, 0, -262143, 0, 0, -262144, 65536, 1, -196609, 65536, 1, -196610, 65536, 1, -196611, 65536, 1, -196612, 65536, 1, -196607, 131072, 1342177280, -131071, 131072, 1342177280, -65535, 131072, 1342177280, 196609, 131072, 1342177280, 262145, 131072, 1342177280, 131073, 131072, 1342177280, 327681, 131072, 1342177280, 393217, 131072, 1342177280, 458753, 0, 0, 458752, 131072, 805306368, 524287, 131072, 805306368, 524286, 131072, 805306368, 524285, 131072, 805306368, 524284, 131072, 805306368, -262148, 0, 0, -262147, 0, 0, -262146, 0, 0, -262145, 0, 0, -327680, 0, 0, -327679, 0, 0, -327678, 0, 0, 589820, 0, 0, 589821, 0, 0, 589822, 0, 0, 589823, 0, 0, 524288, 0, 0, 524289, 0, 0, 524290, 0, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-633, 1432)
+polygon = PackedVector2Array(23, -11, 1112, -16, 1104, -2241, -8, -2249, -12, -1984, -292, -1955, -362, -1577, 1, -1553, -4, -635, -328, -653, -354, -210, -1, -220, -48, 127, -681, -31, -637, -2028, 28, -2355, 1735, -2329, 1509, 303, -73, 464)
+
+[node name="Doors" type="Node" parent="."]
+
+[node name="Door_S" parent="Doors" instance=ExtResource("2_p3un3")]
+position = Vector2(-1108, 685)
+destination_level_tag = "room_bottom"
+destination_door_tag = "E"
+
+[node name="Spawn" parent="Doors/Door_S" index="1"]
+position = Vector2(656, 288)
+
+[node name="Door_N" parent="Doors" instance=ExtResource("2_p3un3")]
+position = Vector2(-1095, -677)
+destination_level_tag = "game"
+destination_door_tag = "E"
+
+[node name="Spawn" parent="Doors/Door_N" index="1"]
+position = Vector2(659, 296)
+
+[node name="round fella" parent="." instance=ExtResource("3_mwn8h")]
+position = Vector2(29, 477)
+
+[node name="Camera2D" type="Camera2D" parent="round fella"]
+position = Vector2(-10, -114)
+zoom = Vector2(0.5, 0.5)
+limit_left = -632
+limit_top = -791
+limit_right = 475
+limit_bottom = 1441
+
+[editable path="Doors/Door_S"]
+[editable path="Doors/Door_N"]
