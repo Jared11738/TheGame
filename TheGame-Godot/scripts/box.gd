@@ -1,45 +1,26 @@
-extends CharacterBody2D
+extends StaticBody2D
+class_name Block
 
-var current_state=IDLE
+@export var pushable:= false
+@export var maxPushes:= -1
+@onready var ray_cast_2d: RayCast2D = $RayCast2D
 
-var is_idle=true
-var is_chatting=false
+var currentPushCount=0
 
-var player
-var player_in_chat_zone=false
-
-enum{
-	IDLE,
-}
-
-func _process(delta):
-
-	if Input.is_action_just_pressed("chat"):
-		print("chatting with npc")
-		$dialouge.start()
-		is_idle=false
-		is_chatting=true
-		$AnimatedSprite2D.play("talk")
-		
-		
-		
+func _ready() -> void:
+	ray_cast_2d.enabled=pushable
 	
+func push_block(direction):
+	ray_cast_2d.target_position=direction*16
+	ray_cast_2d.force_raycast_update()
+	
+	if not pushable or ray_cast_2d.is_colliding() or currentPushCount==maxPushes:return
+	
+	_move_animation(global_position + direction*100)
+	
+	currentPushCount += 1
 
-
-
-func _on_chat_detection_area_body_entered(body: Node2D) -> void:
-	if body.has_method("player"):
-		player=body
-		player_in_chat_zone=true
-
-
-func _on_chat_detection_area_body_exited(body: Node2D) -> void:
-	if body.has_method("player"):
-		player_in_chat_zone=false
-		
-		
-
-func _on_dialouge_dialouge_finish() -> void:
-	is_chatting=false
-	is_idle=true
-	$AnimatedSprite2D.play("idle")
+func _move_animation(targetPosition):
+	var tween = get_tree().create_tween()
+	tween.tween_property(self,"global_position", targetPosition, 0.5)
+	

@@ -1,10 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://bfbyyi1db0uds"]
+[gd_scene format=3 uid="uid://bfbyyi1db0uds"]
 
 [ext_resource type="Script" uid="uid://doh6bm2ggkxys" path="res://scripts/level.gd" id="1_iywne"]
 [ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://b2shawsx78ah0" path="res://assets/sprites/pathsprite.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bexxtt3a56g85" path="res://scenes/door.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://bi5hti7ohb7hc" path="res://scenes/box.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bcexvptchedqt" path="res://scenes/high_level_ui.tscn" id="6_u5sy4"]
+[ext_resource type="Script" uid="uid://p3f74ikq1nks" path="res://scripts/high_level_multiplayer_spawner.gd" id="7_gee14"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -21,36 +23,33 @@ texture = ExtResource("2_yqjtg")
 [sub_resource type="TileSet" id="TileSet_lbhrr"]
 sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
-[node name="game" type="Node2D"]
+[node name="game" type="Node2D" unique_id=1865853122]
 script = ExtResource("1_iywne")
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMap" parent="." unique_id=1589804946]
 position = Vector2(-2.999999, 61)
 scale = Vector2(10, 10)
 tile_set = SubResource("TileSet_lbhrr")
 format = 2
 layer_0/tile_data = PackedInt32Array(-4, 65536, 0, -3, 65536, 0, -2, 65536, 0, -1, 65536, 0, -65536, 65536, 0, -65535, 65536, 0, -65533, 65536, 0, -131069, 65536, 1, -131072, 131072, 0, -65537, 65536, 1, -65538, 0, 1, -65539, 0, 1, -65540, 131072, 0, 65532, 131072, 805306368, 65533, 0, 805306369, 65534, 131072, 805306368, 65535, 65536, 805306369, 0, 131072, 805306368, 1, 131072, 805306368, 2, 0, 805306369, -131070, 65536, 1, -65534, 65536, 0, -131071, 0, 1, 3, 65536, 805306369, -131076, 0, 0, -131075, 0, 0, -131074, 0, 0, -131073, 0, 0, -196608, 0, 0, -196607, 0, 0, -196606, 0, 0, -196605, 0, 0, 131065, 0, 0, 196601, 0, 1342177280, 196602, 0, 805306368, 131066, 0, 805306368, 131067, 0, 805306368, 196603, 0, 1610612736, 196604, 0, 0, 131068, 0, 1610612736, 131070, 0, 0, 131072, 0, 0, 65537, 0, 0, 131074, 0, 0, 131075, 0, 1342177280, 65540, 0, 0, 131077, 0, 0, 6, 0, 805306369, -65531, 65536, 0, -131066, 65536, 268435457, -196603, 0, 0, -6, 65536, 1610612736, 65530, 0, 805306369, -65543, 65536, 1, -131077, 0, 0, 65529, 0, 536870913, -65541, 0, 1, 65531, 65536, 536870913, -7, 65536, 1342177280, 65538, 0, 1342177280, 196607, 0, 1342177280, 131071, 0, 1342177280, 196605, 0, 805306368, 131069, 0, 805306368, 196606, 0, 1610612736, 65536, 0, 1610612736, 131073, 0, 1610612736, 65539, 0, 0, 131076, 0, 1342177280, 131078, 0, 1342177280, 5, 65536, 536870913, 65541, 0, 805306368, 65542, 0, 805306368, 4, 0, 536870913, -65532, 65536, 1610612736, -65530, 65536, 1342177280, -131068, 131072, 268435456, -131067, 65536, 1, -196604, 0, 1342177280, -196602, 0, 805306368, -5, 65536, 0, -65542, 0, 268435457, -131078, 0, 0, -131079, 0, 1342177280, -196615, 0, 2, -196613, 65536, 2, -262146, 0, 805306370, -196609, 0, 1610612738, -327679, 0, 2, -262141, 65536, 805306370, -327676, 0, 1342177282, -262139, 0, 805306370, -327678, 65536, 2, -196612, 65536, 1342177282, -196611, 131072, 1, -262147, 65536, 2, -196614, 65536, 2, -262149, 131072, 805306369, -262148, 131072, 805306369, -262150, 65536, 2, -196610, 65536, 1073741826, -327680, 0, 1342177282, -262142, 0, 1073741826, -262144, 131072, 1, -262145, 65536, 2, -327677, 131072, 1879048193, -262143, 65536, 2, -262140, 65536, 268435458, -327675, 65536, 1879048194, -262138, 0, 1342177282, -327674, 131072, 2, -262151, 131072, 1, 196600, 0, 0, 131064, 0, 0, 65528, 0, 536870913, -8, 65536, 0, -65544, 65536, 268435457, -131080, 0, 0, 131079, 0, 0, 65543, 0, 0, 7, 0, 536870913, -65529, 65536, 805306368, -131065, 0, 1, -196601, 0, 0, -327673, 65536, 2, -262137, 65536, 1342177282, -196616, 65536, 1342177282, -262152, 65536, 2)
 
-[node name="round fella" parent="." instance=ExtResource("1_uwrxv")]
-position = Vector2(-962, 20)
-
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1476159238]
 position = Vector2(-11, -93)
 rotation = -6.2831855
 scale = Vector2(0.5, 0.5)
 zoom = Vector2(0.5, 0.5)
 limit_enabled = false
 
-[node name="walls" type="StaticBody2D" parent="."]
+[node name="walls" type="StaticBody2D" parent="." unique_id=144227947]
 position = Vector2(0, 2)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="walls"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="walls" unique_id=888666014]
 position = Vector2(-2, -491)
 polygon = PackedVector2Array(-19, -4, -1159, -14, -1163, 205, -1420, 208, -1428, 638, -1147, 637, -1150, 943, 1154, 945, 1162, 643, 1464, 646, 1468, 156, 1162, 154, 1162, 10, 26, 4, 132.12524, -94.2641, 242, -196, 1103, -260, 1779, 122, 1815, 868, 1230, 1253, -311, 1311, -1317, 1161, -1709, 645, -1705, -13, -1141, -309, -71, -196)
 
-[node name="Doors" type="Node" parent="."]
+[node name="Doors" type="Node" parent="." unique_id=118687404]
 
-[node name="Door_W" parent="Doors" instance=ExtResource("5_iywne")]
+[node name="Door_W" parent="Doors" unique_id=79204759 instance=ExtResource("5_iywne")]
 position = Vector2(-1483, -314)
 destination_level_tag = "room_left"
 destination_door_tag = "E"
@@ -62,7 +61,7 @@ position = Vector2(134, 251)
 [node name="Spawn" parent="Doors/Door_W" index="1"]
 position = Vector2(624, 280)
 
-[node name="Door_E" parent="Doors" instance=ExtResource("5_iywne")]
+[node name="Door_E" parent="Doors" unique_id=1886282424 instance=ExtResource("5_iywne")]
 destination_level_tag = "room_right"
 destination_door_tag = "N"
 
@@ -72,8 +71,23 @@ position = Vector2(1384, -83)
 [node name="Spawn" parent="Doors/Door_E" index="1"]
 position = Vector2(1025, -42)
 
-[node name="box" parent="." instance=ExtResource("6_p57ef")]
+[node name="box" parent="." unique_id=155611414 instance=ExtResource("6_p57ef")]
 position = Vector2(-4.000061, 14.000015)
+pushable = true
+maxPushes = 10000000
+
+[node name="HighLevelUI" parent="." unique_id=714295776 instance=ExtResource("6_u5sy4")]
+anchors_preset = 9
+anchor_right = 0.0
+offset_left = -262.0
+offset_top = -240.0
+grow_horizontal = 1
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1710836422]
+_spawnable_scenes = PackedStringArray("uid://dx3bb1jqx5hqg")
+spawn_path = NodePath("..")
+script = ExtResource("7_gee14")
+network_player = ExtResource("1_uwrxv")
 
 [editable path="Doors/Door_W"]
 [editable path="Doors/Door_E"]

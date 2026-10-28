@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dx3bb1jqx5hqg"]
+[gd_scene format=3 uid="uid://dx3bb1jqx5hqg"]
 
 [ext_resource type="Script" uid="uid://damde272dj8ub" path="res://scripts/round_fella.gd" id="1_8utap"]
 [ext_resource type="Texture2D" uid="uid://dvbxl475sbd26" path="res://assets/sprites/roundguysprites.png" id="1_k5kvw"]
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_py4vg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"foreward walk",
 "speed": 7.0
 }, {
@@ -99,7 +99,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_87ld7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"left walk",
 "speed": 5.0
 }, {
@@ -116,7 +116,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_b6i7h")
 }],
-"loop": true,
+"loop": 1,
 "name": &"side walk",
 "speed": 7.0
 }, {
@@ -133,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xhvoh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"up walk",
 "speed": 7.0
 }]
@@ -141,16 +141,30 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ywq6t"]
 radius = 92.0
 
-[node name="round fella" type="CharacterBody2D"]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8utap"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="round fella" type="CharacterBody2D" unique_id=1877645011]
 collision_layer = 2
 script = ExtResource("1_8utap")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1529296657]
 position = Vector2(3, -116)
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_msk5c")
 animation = &"side walk"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383158660]
 position = Vector2(6, -108)
 shape = SubResource("CircleShape2D_ywq6t")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1273528337]
+replication_config = SubResource("SceneReplicationConfig_8utap")
+
+[node name="interactionTimer" type="Timer" parent="." unique_id=21082949]
+wait_time = 0.586
+one_shot = true
+
+[connection signal="timeout" from="interactionTimer" to="." method="_on_interaction_timer_timeout"]
