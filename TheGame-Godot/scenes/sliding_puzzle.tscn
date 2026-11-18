@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dxstkf6nnukqi"]
+
+[ext_resource type="Script" uid="uid://d3qh76i1mt88x" path="res://scripts/sliding_puzzle.gd" id="1_pn47o"]
+[ext_resource type="Texture2D" uid="uid://c8snd6ds4pn87" path="res://icon.svg" id="2_p4cd3"]
+
+[node name="sliding_puzzle" type="Control" unique_id=1895457023]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_pn47o")
+puzzle_image = ExtResource("2_p4cd3")

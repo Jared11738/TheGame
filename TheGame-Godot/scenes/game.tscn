@@ -7,6 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://bi5hti7ohb7hc" path="res://scenes/box.tscn" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://bcexvptchedqt" path="res://scenes/high_level_ui.tscn" id="6_u5sy4"]
 [ext_resource type="Script" uid="uid://p3f74ikq1nks" path="res://scripts/high_level_multiplayer_spawner.gd" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://bkcmc0jwok7pe" path="res://scenes/puzzle_trigger.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://cuvh67tyyr2ff" path="res://scenes/stick_puzzle.tscn" id="9_vtaks"]
+[ext_resource type="PackedScene" uid="uid://bgrkb3soxrgad" path="res://scenes/word_maze.tscn" id="10_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://lfy6cnmousxu" path="res://scenes/pipe_puzzle.tscn" id="11_kvpfn"]
+[ext_resource type="PackedScene" path="res://scenes/celestial_ring_puzzle.tscn" id="12_dinhu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -88,6 +93,22 @@ _spawnable_scenes = PackedStringArray("uid://dx3bb1jqx5hqg")
 spawn_path = NodePath("..")
 script = ExtResource("7_gee14")
 network_player = ExtResource("1_uwrxv")
+
+[node name="puzzle_trigger" parent="." unique_id=201937878 instance=ExtResource("8_gee14")]
+position = Vector2(-617, -209)
+puzzle_scene = ExtResource("9_vtaks")
+
+[node name="puzzle_trigger2" parent="." unique_id=356087876 instance=ExtResource("8_gee14")]
+position = Vector2(700, -259)
+puzzle_scene = ExtResource("10_kvpfn")
+
+[node name="puzzle_trigger3" parent="." unique_id=2090737319 instance=ExtResource("8_gee14")]
+position = Vector2(722, 293)
+puzzle_scene = ExtResource("11_kvpfn")
+
+[node name="puzzle_trigger4" parent="." unique_id=327946394 instance=ExtResource("8_gee14")]
+position = Vector2(-622, 217)
+puzzle_scene = ExtResource("12_dinhu")
 
 [editable path="Doors/Door_W"]
 [editable path="Doors/Door_E"]

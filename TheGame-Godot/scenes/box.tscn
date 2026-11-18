@@ -8,6 +8,11 @@ load_path = "res://.godot/imported/box.png-6c9dac774147e802a8693abc123c5533.ctex
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c2ln5"]
 size = Vector2(16.300003, 16.000004)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_3inec"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="box" type="StaticBody2D" unique_id=327640037]
 scale = Vector2(10, 10)
 collision_layer = 3
@@ -24,3 +29,6 @@ shape = SubResource("RectangleShape2D_c2ln5")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=372341113]
 target_position = Vector2(0, 16)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2100283190]
+replication_config = SubResource("SceneReplicationConfig_3inec")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://chpthttfc2h8h" path="res://scripts/celestial_ring_puzzle.gd" id="1"]
+
+[node name="CelestialRingPuzzle" type="Control"]
+custom_minimum_size = Vector2(760, 780)
+offset_right = 760.0
+offset_bottom = 780.0
+script = ExtResource("1")

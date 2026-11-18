@@ -1,0 +1,97 @@
+class_name PuzzleTrigger
+extends Area2D
+## Put one of these in each corner of your map.
+## Walk in, press "interact", and the puzzle opens as an overlay.
+## Press "ui_cancel" (Esc) to close it. Solving it emits `puzzle_completed`.
+
+signal puzzle_completed
+
+@export var puzzle_scene: PackedScene     ## e.g. sliding_puzzle.tscn (Control root with sliding_puzzle.gd)
+@export var prompt_label: Label           ## optional "Press E" label that shows while the player is inside
+@export var one_time_only: bool = true    ## lock the trigger after it's solved
+
+var player_inside: bool = false
+var completed: bool = false
+var layer: CanvasLayer
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	if prompt_label:
+		prompt_label.visible = false
+	
+
+
+func _on_body_entered(body: Node) -> void:
+
+	if body.is_in_group("player"):
+		player_inside = true
+		_update_prompt()
+
+
+func _on_body_exited(body: Node) -> void:
+	if body.is_in_group("player"):
+		player_inside = false
+		_update_prompt()
+
+
+func _update_prompt() -> void:
+	if prompt_label:
+		prompt_label.visible = player_inside and not completed and layer == null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	
+	if layer == null:
+		if player_inside and not (completed and one_time_only) and event.is_action_pressed("interact"):
+			_open_puzzle()
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		_close_puzzle()
+		get_viewport().set_input_as_handled()
+
+
+func _open_puzzle() -> void:
+	if puzzle_scene == null:
+		push_warning("PuzzleTrigger has no puzzle_scene assigned.")
+		return
+
+	# Overlay: dimmed background + centered puzzle, drawn above the game.
+	layer = CanvasLayer.new()
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS   # keeps working while the game is paused
+	layer.layer = 10
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(center)
+
+	var puzzle := puzzle_scene.instantiate()
+	center.add_child(puzzle)
+	if puzzle.has_signal("solved"):
+		puzzle.solved.connect(_on_puzzle_solved)
+
+	add_child(layer)
+	get_tree().paused = true      # freezes the player and the rest of the world
+	_update_prompt()
+
+
+func _close_puzzle() -> void:
+	if layer:
+		layer.queue_free()
+		layer = null
+	get_tree().paused = false
+	_update_prompt()
+
+
+func _on_puzzle_solved() -> void:
+	completed = true
+	puzzle_completed.emit()
+	# Brief pause so the player sees the finished board, then close.
+	await get_tree().create_timer(1.0, true).timeout   # true = keeps ticking while paused
+	_close_puzzle()

@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://bqo347hyvw43y"]
+[gd_scene format=3 uid="uid://bqo347hyvw43y"]
 
 [ext_resource type="Script" uid="uid://doh6bm2ggkxys" path="res://scripts/level.gd" id="1_5203p"]
 [ext_resource type="Texture2D" uid="uid://b2shawsx78ah0" path="res://assets/sprites/pathsprite.png" id="1_qqmhj"]
 [ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="2_ccbws"]
 [ext_resource type="PackedScene" uid="uid://bexxtt3a56g85" path="res://scenes/door.tscn" id="3_4sh3g"]
 [ext_resource type="PackedScene" uid="uid://bpb7eba7alvom" path="res://scenes/Gracie.tscn" id="5_ipdl4"]
+[ext_resource type="Script" uid="uid://p3f74ikq1nks" path="res://scripts/high_level_multiplayer_spawner.gd" id="6_cf17n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ccbws"]
 texture = ExtResource("1_qqmhj")
@@ -21,20 +22,20 @@ texture = ExtResource("1_qqmhj")
 [sub_resource type="TileSet" id="TileSet_4sh3g"]
 sources/0 = SubResource("TileSetAtlasSource_ccbws")
 
-[node name="roomLeft" type="Node2D"]
+[node name="roomLeft" type="Node2D" unique_id=2140416800]
 position = Vector2(-569, -322)
 script = ExtResource("1_5203p")
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMap" parent="." unique_id=1371601748]
 scale = Vector2(10, 10)
 tile_set = SubResource("TileSet_4sh3g")
 format = 2
 layer_0/tile_data = PackedInt32Array(0, 0, 0, 65536, 0, 0, 131072, 0, 0, 196608, 0, 0, 196609, 131072, 1610612736, 196610, 65536, 0, 196611, 65536, 0, 196612, 65536, 0, 196613, 131072, 1342177280, 196614, 0, 0, 131078, 0, 0, 65542, 0, 0, 6, 0, 0, 5, 131072, 1342177280, 4, 65536, 0, 3, 65536, 0, 2, 65536, 0, 1, 131072, 1610612736, 131073, 131072, 1610612736, 65537, 131072, 1610612736, 65538, 65536, 0, 65539, 65536, 0, 131075, 65536, 0, 131076, 65536, 0, 131077, 131072, 1342177280, 65541, 131072, 1342177280, 65540, 65536, 0, 131074, 65536, 0, -65534, 65536, 0, -65533, 65536, 0, -65532, 65536, 0, -131070, 65536, 0, -131069, 65536, 0, -131068, 65536, 0, -196606, 65536, 0, -196605, 65536, 0, -196604, 65536, 0, -262142, 65536, 1, -262141, 65536, 1, -262140, 65536, 1, 262148, 65536, 0, 262147, 65536, 0, 262146, 65536, 0, 327682, 65536, 0, 327683, 65536, 0, 327684, 65536, 0, 393220, 65536, 0, 393219, 65536, 0, 393218, 65536, 0, -65535, 131072, 1610612736, -131071, 131072, 1610612736, -196607, 131072, 1610612736, 262145, 131072, 1610612736, 327681, 131072, 1610612736, 393217, 131072, 1610612736, -262139, 0, 0, -196603, 65536, 0, -131067, 65536, 0, -65531, 131072, 1342177280, 262149, 131072, 1342177280, 327685, 131072, 1342177280, 393221, 131072, 1342177280, 262150, 0, 0, 327686, 0, 0, 393222, 0, 0, -65530, 0, 0, -131066, 65536, 0, -196602, 65536, 0, -262138, 0, 0, 262144, 0, 0, 327680, 0, 0, -65536, 0, 0, -131072, 0, 0, -196608, 0, 0, -262144, 0, 0, -196609, 0, 0, -196610, 0, 0, -196611, 0, 0, -131075, 0, 0, -131076, 0, 0, -65540, 0, 0, -65539, 0, 0, -3, 0, 0, 65533, 0, 0, 131069, 0, 0, 196605, 0, 0, -4, 0, 0, -196612, 0, 0, 65532, 0, 0, 131068, 0, 0, 196604, 0, 0, 262140, 0, 0, 327676, 0, 0, 393212, 0, 0, 458748, 0, 0, 524284, 0, 0, 589820, 0, 0, 589821, 0, 0, 524285, 0, 0, 524286, 0, 0, 524287, 0, 0, 458752, 0, 0, 393216, 0, 0, 524288, 0, 0, 589823, 0, 0, 589822, 0, 0, 458749, 0, 0, 458750, 0, 0, 393214, 0, 0, 393215, 0, 0, 458751, 0, 0, 393213, 0, 0, 327678, 0, 0, 327677, 0, 0, 262141, 0, 0, 196606, 0, 0, 131070, 0, 0, 262142, 0, 0, 196607, 0, 0, 262143, 0, 0, 327679, 0, 0, 131071, 0, 0, 65535, 0, 0, -1, 0, 0, -65537, 0, 0, -131073, 0, 0, -2, 0, 0, 65534, 0, 0, -65538, 0, 0, -131074, 0, 0, -262137, 0, 0, -196601, 65536, 0, -131065, 65536, 0, -131064, 65536, 0, -65528, 0, 0, 8, 0, 0, 65544, 0, 0, 131080, 0, 0, 196616, 0, 0, 196615, 0, 0, 262151, 0, 0, 131079, 0, 0, 65543, 0, 0, 7, 0, 0, -65529, 0, 0, -262136, 0, 0, -262135, 0, 0, -262134, 0, 0, -196598, 65536, 0, -131062, 65536, 0, -131063, 65536, 0, -196599, 65536, 0, -196600, 65536, 0, -65527, 0, 0, 9, 0, 0, 10, 0, 0, -65526, 0, 0, 65546, 0, 0, 131082, 0, 0, 196618, 0, 0, 262154, 0, 0, 327690, 0, 0, 393226, 0, 0, 393225, 0, 0, 393224, 0, 0, 393223, 0, 0, 327687, 0, 0, 327688, 0, 0, 262152, 0, 0, 262153, 0, 0, 327689, 0, 0, 196617, 0, 0, 131081, 0, 0, 65545, 0, 0, 458762, 65536, 0, 458761, 65536, 0, 458760, 65536, 0, 458759, 65536, 0, 458758, 65536, 0, 458757, 65536, 0, 458756, 65536, 0, 458755, 65536, 0, 458754, 65536, 0, 524292, 65536, 0, 589828, 65536, 0, 589827, 65536, 0, 524291, 65536, 0, 524290, 65536, 0, 589826, 65536, 0, -262143, 0, 0, 524293, 65536, 0, 589829, 0, 0, 458753, 131072, 1610612736, 524294, 65536, 0, 524296, 65536, 0, 524297, 65536, 0, 524295, 65536, 0, 524298, 65536, 0, 589824, 0, 0, 655359, 0, 0, 655358, 0, 0, 655357, 0, 0, 655356, 0, 0, 655355, 0, 0, 720891, 0, 0, 786427, 0, 0, 786428, 0, 0, 720892, 0, 0, 786429, 0, 0, 720893, 0, 0, 786430, 0, 0, 720894, 0, 0, 720895, 0, 0, 786431, 0, 0, 720896, 0, 0, 655360, 0, 0, 655361, 0, 0, 524289, 131072, 1610612736, 589825, 0, 0, 589830, 0, 0, 589831, 0, 0, 589832, 0, 0, 589833, 0, 0, 589834, 0, 0, 655370, 0, 0, 720906, 0, 0, 786442, 0, 0, 851978, 0, 0, 851977, 0, 0, 851976, 0, 0, 851975, 0, 0, 851974, 0, 0, 851973, 0, 0, 851972, 0, 0, 851971, 0, 0, 851970, 0, 0, 851969, 0, 0, 851968, 0, 0, 786432, 0, 0, 851967, 0, 0, 851966, 0, 0, 851965, 0, 0, 851964, 0, 0, 917500, 0, 0, 917499, 0, 0, 851963, 0, 0, 917501, 0, 0, 917502, 0, 0, 917503, 0, 0, 786439, 0, 0, 786440, 0, 0, 786441, 0, 0, 786438, 0, 0, 786437, 0, 0, 786436, 0, 0, 786435, 0, 0, 786434, 0, 0, 786433, 0, 0, 720897, 0, 0, 720898, 0, 0, 720899, 0, 0, 720900, 0, 0, 720901, 0, 0, 720902, 0, 0, 655365, 0, 0, 655364, 0, 0, 655363, 0, 0, 655362, 0, 0, 655366, 0, 0, 655367, 0, 0, 655368, 0, 0, 720903, 0, 0, 720904, 0, 0, 655369, 0, 0, 720905, 0, 0)
 
-[node name="round fella" parent="." instance=ExtResource("2_ccbws")]
+[node name="round fella" parent="." unique_id=807669026 instance=ExtResource("2_ccbws")]
 position = Vector2(1607, -194)
 
-[node name="Camera2D" type="Camera2D" parent="round fella"]
+[node name="Camera2D" type="Camera2D" parent="round fella" unique_id=368186438]
 position = Vector2(0, -116)
 zoom = Vector2(0.5, 0.5)
 limit_left = -1200
@@ -42,15 +43,15 @@ limit_top = -962
 limit_right = 1200
 limit_bottom = 1900
 
-[node name="Area2D" type="StaticBody2D" parent="."]
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1377082846]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1470226599]
 position = Vector2(1749, -628)
 polygon = PackedVector2Array(-31, -8, -2396, -14, -2376, 2785, 12, 2785, 9, 2271, 454, 2280, 446, 1681, 437, 1530, 3, 1575, 23, 677, 586, 679, 571, 52, 49, 6, 78, -99, 1002, -102, 868, 2748, 276, 3376, -2671, 3311, -3170, 1372, -2660, -817, 200, -849)
 
-[node name="Doors" type="Node" parent="."]
+[node name="Doors" type="Node" parent="." unique_id=572208440]
 
-[node name="Door_E" parent="Doors" instance=ExtResource("3_4sh3g")]
+[node name="Door_E" parent="Doors" unique_id=543828582 instance=ExtResource("3_4sh3g")]
 position = Vector2(1259, -928)
 destination_level_tag = "game"
 destination_door_tag = "W"
@@ -62,7 +63,7 @@ position = Vector2(157, 323)
 [node name="Spawn" parent="Doors/Door_E" index="1"]
 position = Vector2(-176, 303)
 
-[node name="Door_S" parent="Doors" instance=ExtResource("3_4sh3g")]
+[node name="Door_S" parent="Doors" unique_id=1361008005 instance=ExtResource("3_4sh3g")]
 position = Vector2(1149, 637)
 destination_level_tag = "room_bottom"
 destination_door_tag = "W"
@@ -70,8 +71,14 @@ destination_door_tag = "W"
 [node name="Spawn" parent="Doors/Door_S" index="1"]
 position = Vector2(-131, 314)
 
-[node name="Node2D" parent="." instance=ExtResource("5_ipdl4")]
+[node name="Node2D" parent="." unique_id=642499138 instance=ExtResource("5_ipdl4")]
 position = Vector2(109, 457.99994)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1888629719]
+_spawnable_scenes = PackedStringArray("uid://dx3bb1jqx5hqg")
+spawn_path = NodePath("..")
+script = ExtResource("6_cf17n")
+network_player = ExtResource("2_ccbws")
 
 [editable path="Doors/Door_E"]
 [editable path="Doors/Door_S"]

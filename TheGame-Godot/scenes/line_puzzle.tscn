@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dbyuh7xsl7e1"]
+
+[ext_resource type="Script" uid="uid://wbcy80lyij4i" path="res://scripts/line_puzzle.gd" id="1_kohwn"]
+
+[node name="line_puzzle" type="Control" unique_id=593034049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kohwn")

@@ -146,7 +146,7 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="round fella" type="CharacterBody2D" unique_id=1877645011]
+[node name="round fella" type="CharacterBody2D" unique_id=1877645011 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_8utap")
 

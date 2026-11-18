@@ -14,6 +14,7 @@ func player():
 
 func _ready():
 	NavigationManager.on_trigger_player_spawn.connect(_on_spawn)
+
 	
 func _on_spawn(position:Vector2, direction: String):
 	global_position=position
