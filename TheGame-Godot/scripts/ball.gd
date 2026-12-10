@@ -9,6 +9,31 @@ extends RigidBody2D
 @export var radius: float = 45.0
 @export var color: Color = Color(0.95, 0.35, 0.30)
 @export var stripe_color: Color = Color(1.0, 0.95, 0.85)
+## The ball never goes faster than this (pixels per second).
+@export var max_speed: float = 1800.0
+
+var _home: Vector2
+var _respawn_pending: bool = false
+
+
+func _ready() -> void:
+	_home = global_position
+
+
+## Put the ball back where it started, standing still (used after a goal).
+func respawn() -> void:
+	_respawn_pending = true
+
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if _respawn_pending:
+		_respawn_pending = false
+		state.transform = Transform2D(0.0, _home)
+		state.linear_velocity = Vector2.ZERO
+		state.angular_velocity = 0.0
+		return
+	if state.linear_velocity.length() > max_speed:
+		state.linear_velocity = state.linear_velocity.normalized() * max_speed
 
 
 func _draw() -> void:

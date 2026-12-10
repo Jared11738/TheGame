@@ -6,7 +6,7 @@ class_name Player
 
 const SPEED = 400.0
 ## How hard walking into a ball kicks it (applied every physics frame of contact).
-const PUSH_IMPULSE = 14.0
+const PUSH_IMPULSE = 30.0
 
 var lastDirection: Vector2
 var currentCollider: Node2D
