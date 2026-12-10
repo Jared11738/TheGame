@@ -9,13 +9,34 @@ const SPEED = 400.0
 var lastDirection: Vector2
 var currentCollider: Node2D
 
+## Set by puzzle triggers while a puzzle is open, so the player stands still
+## without the whole game being paused (the other player keeps moving).
+var input_locked: bool = false
+
 func player():
 	pass
 
 func _ready():
 	NavigationManager.on_trigger_player_spawn.connect(_on_spawn)
+	_move_to_side_spawn.call_deferred()
 
-	
+
+## Which side of the world this player belongs to: the host (peer 1) is side 0
+## (Side A), everyone else is side 1 (Side B). Every machine works this out the
+## same way from the node's name, so nothing has to be sent over the network.
+func get_side() -> int:
+	return 0 if name.to_int() == 1 else 1
+
+
+## In the two-sided world each side has a Marker2D in the group "side_spawn_0"
+## or "side_spawn_1". Scenes without those markers (the old single room) are
+## left alone.
+func _move_to_side_spawn() -> void:
+	var marker := get_tree().get_first_node_in_group("side_spawn_%d" % get_side()) as Node2D
+	if marker != null:
+		global_position = marker.global_position
+
+
 func _on_spawn(position:Vector2, direction: String):
 	global_position=position
 
@@ -25,7 +46,9 @@ func _enter_tree() -> void:
 func _physics_process(_delta: float) -> void:
 	if !is_multiplayer_authority(): return
 	
-	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction := Vector2.ZERO
+	if not input_locked:
+		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if direction:
 		velocity = direction * SPEED
 	else:
