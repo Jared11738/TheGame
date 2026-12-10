@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/puzzle_room.gd" id="7_room"]
 [ext_resource type="Script" path="res://scripts/puzzle_door.gd" id="8_door"]
 [ext_resource type="Script" path="res://scripts/distant_view.gd" id="9_distant"]
+[ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="20_ball"]
 [ext_resource type="PackedScene" uid="uid://cuvh67tyyr2ff" path="res://scenes/stick_puzzle.tscn" id="10_stick"]
 [ext_resource type="PackedScene" uid="uid://lfy6cnmousxu" path="res://scenes/pipe_puzzle.tscn" id="11_pipe"]
 [ext_resource type="PackedScene" uid="uid://bgrkb3soxrgad" path="res://scenes/word_maze.tscn" id="12_maze"]
@@ -141,6 +142,9 @@ polygon = PackedVector2Array(700, -220, 760, -220, 760, 220, 700, 220)
 [node name="Spawn" type="Marker2D" parent="TrackA/Room1" groups=["side_spawn_0"]]
 position = Vector2(-450, 150)
 
+[node name="Ball" parent="TrackA/Room1" instance=ExtResource("20_ball")]
+position = Vector2(-150, 100)
+
 [node name="Title" type="Label" parent="TrackA/Room1"]
 layout_mode = 0
 offset_left = -300
@@ -229,6 +233,9 @@ shape = SubResource("RectangleShape2D_full")
 [node name="Right0Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
+
+[node name="Ball" parent="TrackA/Room2" instance=ExtResource("20_ball")]
+position = Vector2(-150, 100)
 
 [node name="Title" type="Label" parent="TrackA/Room2"]
 layout_mode = 0
@@ -360,6 +367,9 @@ polygon = PackedVector2Array(700, -220, 760, -220, 760, 220, 700, 220)
 [node name="Spawn" type="Marker2D" parent="TrackB/Room1" groups=["side_spawn_1"]]
 position = Vector2(-450, 150)
 
+[node name="Ball" parent="TrackB/Room1" instance=ExtResource("20_ball")]
+position = Vector2(-150, 100)
+
 [node name="Title" type="Label" parent="TrackB/Room1"]
 layout_mode = 0
 offset_left = -300
@@ -448,6 +458,9 @@ shape = SubResource("RectangleShape2D_full")
 [node name="Right0Look" type="Polygon2D" parent="TrackB/Room2/Walls"]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
+
+[node name="Ball" parent="TrackB/Room2" instance=ExtResource("20_ball")]
+position = Vector2(-150, 100)
 
 [node name="Title" type="Label" parent="TrackB/Room2"]
 layout_mode = 0

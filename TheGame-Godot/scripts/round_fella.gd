@@ -5,6 +5,8 @@ class_name Player
 @onready var interaction_timer: Timer = $interactionTimer
 
 const SPEED = 400.0
+## How hard walking into a ball kicks it (applied every physics frame of contact).
+const PUSH_IMPULSE = 14.0
 
 var lastDirection: Vector2
 var currentCollider: Node2D
@@ -56,6 +58,7 @@ func _physics_process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	var isColliding = move_and_slide()
+	_push_balls()
 	
 	if isColliding and direction:
 		if interaction_timer.is_stopped():
@@ -68,6 +71,16 @@ func _physics_process(_delta: float) -> void:
 
 	if direction:
 		lastDirection = direction
+
+## A CharacterBody2D does not move physics bodies by itself, so shove any ball
+## we ran into away from us.
+func _push_balls() -> void:
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		var ball := hit.get_collider() as RigidBody2D
+		if ball != null:
+			ball.apply_central_impulse(-hit.get_normal() * PUSH_IMPULSE)
+
 
 func _set_animation(direction):
 	if velocity.length() > 0:
