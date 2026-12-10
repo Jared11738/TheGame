@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://lrpup4ywsihk"]
 
-[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
-[ext_resource type="Script" path="res://scripts/room_camera.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://bowwoah7u8c4t" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://lv457rawilpg" path="res://scripts/room_camera.gd" id="2_camera"]
 [ext_resource type="Script" uid="uid://p3f74ikq1nks" path="res://scripts/high_level_multiplayer_spawner.gd" id="3_spawner"]
 [ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="4_player"]
 [ext_resource type="PackedScene" uid="uid://bkcmc0jwok7pe" path="res://scenes/puzzle_trigger.tscn" id="5_trigger"]
 [ext_resource type="PackedScene" uid="uid://bcexvptchedqt" path="res://scenes/high_level_ui.tscn" id="6_ui"]
-[ext_resource type="Script" path="res://scripts/puzzle_room.gd" id="7_room"]
-[ext_resource type="Script" path="res://scripts/puzzle_door.gd" id="8_door"]
-[ext_resource type="Script" path="res://scripts/distant_view.gd" id="9_distant"]
+[ext_resource type="Script" uid="uid://cgfpytjhvqycx" path="res://scripts/puzzle_room.gd" id="7_room"]
+[ext_resource type="Script" uid="uid://cqftiwx1t8yhu" path="res://scripts/puzzle_door.gd" id="8_door"]
+[ext_resource type="Script" uid="uid://dvwhbcmuhc234" path="res://scripts/distant_view.gd" id="9_distant"]
 [ext_resource type="PackedScene" uid="uid://cuvh67tyyr2ff" path="res://scenes/stick_puzzle.tscn" id="10_stick"]
 [ext_resource type="PackedScene" uid="uid://lfy6cnmousxu" path="res://scenes/pipe_puzzle.tscn" id="11_pipe"]
 [ext_resource type="PackedScene" uid="uid://bgrkb3soxrgad" path="res://scenes/word_maze.tscn" id="12_maze"]
@@ -23,22 +23,22 @@ size = Vector2(60, 800)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_seg"]
 size = Vector2(60, 180)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plug"]
-size = Vector2(60, 440)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_corr"]
 size = Vector2(400, 60)
 
-[node name="World" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plug"]
+size = Vector2(60, 440)
+
+[node name="World" type="Node2D" unique_id=181364056]
 script = ExtResource("1_world")
 
-[node name="RoomCamera" type="Camera2D" parent="."]
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=174758201]
 script = ExtResource("2_camera")
 
-[node name="DistantView" type="CanvasLayer" parent="."]
+[node name="DistantView" type="CanvasLayer" parent="." unique_id=1796639596]
 layer = -1
 
-[node name="View" type="Control" parent="DistantView"]
+[node name="View" type="Control" parent="DistantView" unique_id=782407595]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,451 +48,432 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_distant")
 
-[node name="TrackA" type="Node2D" parent="."]
-position = Vector2(0, 0)
+[node name="TrackA" type="Node2D" parent="." unique_id=29432878]
 
-[node name="Room1" type="Node2D" parent="TrackA"]
-position = Vector2(0, 0)
+[node name="Room1" type="Node2D" parent="TrackA" unique_id=1475114562]
 script = ExtResource("7_room")
-side = 0
-size = Vector2(1400, 800)
 
-[node name="Floor" type="Polygon2D" parent="TrackA/Room1"]
+[node name="Floor" type="Polygon2D" parent="TrackA/Room1" unique_id=1546471495]
 color = Color(0.4, 0.33, 0.24, 1)
 polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
 
-[node name="Walls" type="StaticBody2D" parent="TrackA/Room1"]
+[node name="Walls" type="StaticBody2D" parent="TrackA/Room1" unique_id=246826566]
 
-[node name="TopShape" type="CollisionShape2D" parent="TrackA/Room1/Walls"]
+[node name="TopShape" type="CollisionShape2D" parent="TrackA/Room1/Walls" unique_id=1783285247]
 position = Vector2(0, -430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="TopLook" type="Polygon2D" parent="TrackA/Room1/Walls"]
+[node name="TopLook" type="Polygon2D" parent="TrackA/Room1/Walls" unique_id=771370561]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
 
-[node name="BottomShape" type="CollisionShape2D" parent="TrackA/Room1/Walls"]
+[node name="BottomShape" type="CollisionShape2D" parent="TrackA/Room1/Walls" unique_id=1087453211]
 position = Vector2(0, 430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="BottomLook" type="Polygon2D" parent="TrackA/Room1/Walls"]
+[node name="BottomLook" type="Polygon2D" parent="TrackA/Room1/Walls" unique_id=61543852]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
 
-[node name="Left0Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls"]
+[node name="Left0Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls" unique_id=538686346]
 position = Vector2(-730, 0)
 shape = SubResource("RectangleShape2D_full")
 
-[node name="Left0Look" type="Polygon2D" parent="TrackA/Room1/Walls"]
+[node name="Left0Look" type="Polygon2D" parent="TrackA/Room1/Walls" unique_id=1308426578]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -400, -700, -400, -700, 400, -760, 400)
 
-[node name="Right0Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls"]
+[node name="Right0Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls" unique_id=279810934]
 position = Vector2(730, -310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Right0Look" type="Polygon2D" parent="TrackA/Room1/Walls"]
+[node name="Right0Look" type="Polygon2D" parent="TrackA/Room1/Walls" unique_id=56106431]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, -400, 760, -400, 760, -220, 700, -220)
 
-[node name="Right1Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls"]
+[node name="Right1Shape" type="CollisionShape2D" parent="TrackA/Room1/Walls" unique_id=1618514372]
 position = Vector2(730, 310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Right1Look" type="Polygon2D" parent="TrackA/Room1/Walls"]
+[node name="Right1Look" type="Polygon2D" parent="TrackA/Room1/Walls" unique_id=1317423411]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, 220, 760, 220, 760, 400, 700, 400)
 
-[node name="Corridor" type="Node2D" parent="TrackA/Room1"]
+[node name="Corridor" type="Node2D" parent="TrackA/Room1" unique_id=1580180918]
 
-[node name="CorridorFloor" type="Polygon2D" parent="TrackA/Room1/Corridor"]
+[node name="CorridorFloor" type="Polygon2D" parent="TrackA/Room1/Corridor" unique_id=1786046655]
 color = Color(0.32, 0.264, 0.192, 1)
 polygon = PackedVector2Array(760, -220, 1160, -220, 1160, 220, 760, 220)
 
-[node name="CorridorWalls" type="StaticBody2D" parent="TrackA/Room1/Corridor"]
+[node name="CorridorWalls" type="StaticBody2D" parent="TrackA/Room1/Corridor" unique_id=170265120]
 
-[node name="CTopShape" type="CollisionShape2D" parent="TrackA/Room1/Corridor/CorridorWalls"]
+[node name="CTopShape" type="CollisionShape2D" parent="TrackA/Room1/Corridor/CorridorWalls" unique_id=1322182977]
 position = Vector2(960, -250)
 shape = SubResource("RectangleShape2D_corr")
 
-[node name="CTopLook" type="Polygon2D" parent="TrackA/Room1/Corridor/CorridorWalls"]
+[node name="CTopLook" type="Polygon2D" parent="TrackA/Room1/Corridor/CorridorWalls" unique_id=1030116403]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(760, -280, 1160, -280, 1160, -220, 760, -220)
 
-[node name="CBottomShape" type="CollisionShape2D" parent="TrackA/Room1/Corridor/CorridorWalls"]
+[node name="CBottomShape" type="CollisionShape2D" parent="TrackA/Room1/Corridor/CorridorWalls" unique_id=452544082]
 position = Vector2(960, 250)
 shape = SubResource("RectangleShape2D_corr")
 
-[node name="CBottomLook" type="Polygon2D" parent="TrackA/Room1/Corridor/CorridorWalls"]
+[node name="CBottomLook" type="Polygon2D" parent="TrackA/Room1/Corridor/CorridorWalls" unique_id=661663530]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(760, 220, 1160, 220, 1160, 280, 760, 280)
 
-[node name="Door" type="StaticBody2D" parent="TrackA/Room1"]
+[node name="Door" type="StaticBody2D" parent="TrackA/Room1" unique_id=1720025292]
 script = ExtResource("8_door")
 
-[node name="Shape" type="CollisionShape2D" parent="TrackA/Room1/Door"]
+[node name="Shape" type="CollisionShape2D" parent="TrackA/Room1/Door" unique_id=866846387]
 position = Vector2(730, 0)
 shape = SubResource("RectangleShape2D_plug")
 
-[node name="Look" type="Polygon2D" parent="TrackA/Room1/Door"]
+[node name="Look" type="Polygon2D" parent="TrackA/Room1/Door" unique_id=1218952362]
+position = Vector2(2, 0)
 color = Color(0.85, 0.4, 0.3, 0.92)
 polygon = PackedVector2Array(700, -220, 760, -220, 760, 220, 700, 220)
 
-[node name="Spawn" type="Marker2D" parent="TrackA/Room1" groups=["side_spawn_0"]]
+[node name="Spawn" type="Marker2D" parent="TrackA/Room1" unique_id=512563636 groups=["side_spawn_0"]]
 position = Vector2(-450, 150)
 
-[node name="Title" type="Label" parent="TrackA/Room1"]
-layout_mode = 0
-offset_left = -300
-offset_top = -370
-offset_right = 300
-offset_bottom = -280
+[node name="Title" type="Label" parent="TrackA/Room1" unique_id=1716294587]
+modulate = Color(1, 1, 1, 0.3)
+offset_left = -300.0
+offset_top = -370.0
+offset_right = 300.0
+offset_bottom = -280.0
 theme_override_font_sizes/font_size = 80
-horizontal_alignment = 1
 text = "ROOM 1"
-modulate = Color(1, 1, 1, 0.3)
-
-[node name="Station" parent="TrackA/Room1" instance=ExtResource("5_trigger")]
-position = Vector2(150, -120)
-puzzle_scene = ExtResource("10_stick")
-prompt_label = NodePath("Prompt")
-
-[node name="Name" type="Label" parent="TrackA/Room1/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = 70
-offset_right = 200
-offset_bottom = 140
-theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "Sticks"
 
-[node name="Prompt" type="Label" parent="TrackA/Room1/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = -170
-offset_right = 200
-offset_bottom = -100
-theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
-text = "Press E"
-
-[node name="Room2" type="Node2D" parent="TrackA"]
-position = Vector2(1920, 0)
-script = ExtResource("7_room")
-side = 0
-size = Vector2(1400, 800)
-
-[node name="Floor" type="Polygon2D" parent="TrackA/Room2"]
-color = Color(0.368, 0.304, 0.221, 1)
-polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
-
-[node name="Walls" type="StaticBody2D" parent="TrackA/Room2"]
-
-[node name="TopShape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
-position = Vector2(0, -430)
-shape = SubResource("RectangleShape2D_long")
-
-[node name="TopLook" type="Polygon2D" parent="TrackA/Room2/Walls"]
-color = Color(0.12, 0.12, 0.16, 1)
-polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
-
-[node name="BottomShape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
-position = Vector2(0, 430)
-shape = SubResource("RectangleShape2D_long")
-
-[node name="BottomLook" type="Polygon2D" parent="TrackA/Room2/Walls"]
-color = Color(0.12, 0.12, 0.16, 1)
-polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
-
-[node name="Left0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
-position = Vector2(-730, -310)
-shape = SubResource("RectangleShape2D_seg")
-
-[node name="Left0Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
-color = Color(0.12, 0.12, 0.16, 1)
-polygon = PackedVector2Array(-760, -400, -700, -400, -700, -220, -760, -220)
-
-[node name="Left1Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
-position = Vector2(-730, 310)
-shape = SubResource("RectangleShape2D_seg")
-
-[node name="Left1Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
-color = Color(0.12, 0.12, 0.16, 1)
-polygon = PackedVector2Array(-760, 220, -700, 220, -700, 400, -760, 400)
-
-[node name="Right0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
-position = Vector2(730, 0)
-shape = SubResource("RectangleShape2D_full")
-
-[node name="Right0Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
-color = Color(0.12, 0.12, 0.16, 1)
-polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
-
-[node name="Title" type="Label" parent="TrackA/Room2"]
-layout_mode = 0
-offset_left = -300
-offset_top = -370
-offset_right = 300
-offset_bottom = -280
-theme_override_font_sizes/font_size = 80
-horizontal_alignment = 1
-text = "ROOM 2"
-modulate = Color(1, 1, 1, 0.3)
-
-[node name="Station" parent="TrackA/Room2" instance=ExtResource("5_trigger") groups=["final_station_0"]]
-position = Vector2(150, -120)
+[node name="Station" parent="TrackA/Room1" unique_id=850057191 groups=["final_station_0"] instance=ExtResource("5_trigger")]
+position = Vector2(330, -122)
 puzzle_scene = ExtResource("11_pipe")
 prompt_label = NodePath("Prompt")
 
-[node name="Name" type="Label" parent="TrackA/Room2/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = 70
-offset_right = 200
-offset_bottom = 140
+[node name="Name" type="Label" parent="TrackA/Room1/Station" unique_id=16641370]
+offset_left = -200.0
+offset_top = 70.0
+offset_right = 200.0
+offset_bottom = 140.0
 theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
 text = "Pipes"
-
-[node name="Prompt" type="Label" parent="TrackA/Room2/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = -170
-offset_right = 200
-offset_bottom = -100
-theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="TrackA/Room1/Station" unique_id=1966525464]
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = -100.0
+theme_override_font_sizes/font_size = 48
 text = "Press E"
+horizontal_alignment = 1
 
-[node name="TrackB" type="Node2D" parent="."]
-position = Vector2(0, 5000)
-
-[node name="Room1" type="Node2D" parent="TrackB"]
-position = Vector2(0, 0)
+[node name="Room2" type="Node2D" parent="TrackA" unique_id=1477628326]
+position = Vector2(1920, 0)
 script = ExtResource("7_room")
-side = 1
-size = Vector2(1400, 800)
 
-[node name="Floor" type="Polygon2D" parent="TrackB/Room1"]
-color = Color(0.2, 0.27, 0.38, 1)
+[node name="Floor" type="Polygon2D" parent="TrackA/Room2" unique_id=34643572]
+position = Vector2(0, 2)
+color = Color(0.368, 0.304, 0.221, 1)
 polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
 
-[node name="Walls" type="StaticBody2D" parent="TrackB/Room1"]
+[node name="Walls" type="StaticBody2D" parent="TrackA/Room2" unique_id=1192469809]
 
-[node name="TopShape" type="CollisionShape2D" parent="TrackB/Room1/Walls"]
+[node name="TopShape" type="CollisionShape2D" parent="TrackA/Room2/Walls" unique_id=579496230]
 position = Vector2(0, -430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="TopLook" type="Polygon2D" parent="TrackB/Room1/Walls"]
+[node name="TopLook" type="Polygon2D" parent="TrackA/Room2/Walls" unique_id=170110598]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
 
-[node name="BottomShape" type="CollisionShape2D" parent="TrackB/Room1/Walls"]
+[node name="BottomShape" type="CollisionShape2D" parent="TrackA/Room2/Walls" unique_id=1403227315]
 position = Vector2(0, 430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="BottomLook" type="Polygon2D" parent="TrackB/Room1/Walls"]
+[node name="BottomLook" type="Polygon2D" parent="TrackA/Room2/Walls" unique_id=835269155]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
 
-[node name="Left0Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls"]
+[node name="Left0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls" unique_id=1060674976]
+position = Vector2(-730, -310)
+shape = SubResource("RectangleShape2D_seg")
+
+[node name="Left0Look" type="Polygon2D" parent="TrackA/Room2/Walls" unique_id=445168957]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, -400, -700, -400, -700, -220, -760, -220)
+
+[node name="Left1Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls" unique_id=1475961198]
+position = Vector2(-730, 310)
+shape = SubResource("RectangleShape2D_seg")
+
+[node name="Left1Look" type="Polygon2D" parent="TrackA/Room2/Walls" unique_id=1153009170]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, 220, -700, 220, -700, 400, -760, 400)
+
+[node name="Right0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls" unique_id=1536795493]
+position = Vector2(730, 0)
+shape = SubResource("RectangleShape2D_full")
+
+[node name="Right0Look" type="Polygon2D" parent="TrackA/Room2/Walls" unique_id=1429248431]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
+
+[node name="Title" type="Label" parent="TrackA/Room2" unique_id=640491500]
+modulate = Color(1, 1, 1, 0.3)
+offset_left = -300.0
+offset_top = -370.0
+offset_right = 300.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 80
+text = "ROOM 2"
+horizontal_alignment = 1
+
+[node name="Station2" parent="TrackA/Room2" unique_id=1751373109 instance=ExtResource("5_trigger")]
+position = Vector2(375, -125)
+puzzle_scene = ExtResource("10_stick")
+prompt_label = NodePath("../../Room1/Station/Prompt")
+
+[node name="Name" type="Label" parent="TrackA/Room2/Station2" unique_id=43584138]
+offset_left = -200.0
+offset_top = 70.0
+offset_right = 200.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 48
+text = "Sticks"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="TrackA/Room2/Station2" unique_id=1958627143]
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = -100.0
+theme_override_font_sizes/font_size = 48
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="TrackB" type="Node2D" parent="." unique_id=1975769587]
+position = Vector2(0, 5000)
+
+[node name="Room1" type="Node2D" parent="TrackB" unique_id=944299040]
+script = ExtResource("7_room")
+side = 1
+
+[node name="Floor" type="Polygon2D" parent="TrackB/Room1" unique_id=384024499]
+color = Color(0.2, 0.27, 0.38, 1)
+polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
+
+[node name="Walls" type="StaticBody2D" parent="TrackB/Room1" unique_id=638257159]
+
+[node name="TopShape" type="CollisionShape2D" parent="TrackB/Room1/Walls" unique_id=515057411]
+position = Vector2(0, -430)
+shape = SubResource("RectangleShape2D_long")
+
+[node name="TopLook" type="Polygon2D" parent="TrackB/Room1/Walls" unique_id=132627863]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
+
+[node name="BottomShape" type="CollisionShape2D" parent="TrackB/Room1/Walls" unique_id=1395542315]
+position = Vector2(0, 430)
+shape = SubResource("RectangleShape2D_long")
+
+[node name="BottomLook" type="Polygon2D" parent="TrackB/Room1/Walls" unique_id=701659616]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
+
+[node name="Left0Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls" unique_id=1285613909]
 position = Vector2(-730, 0)
 shape = SubResource("RectangleShape2D_full")
 
-[node name="Left0Look" type="Polygon2D" parent="TrackB/Room1/Walls"]
+[node name="Left0Look" type="Polygon2D" parent="TrackB/Room1/Walls" unique_id=1271373289]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -400, -700, -400, -700, 400, -760, 400)
 
-[node name="Right0Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls"]
+[node name="Right0Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls" unique_id=2075442118]
 position = Vector2(730, -310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Right0Look" type="Polygon2D" parent="TrackB/Room1/Walls"]
+[node name="Right0Look" type="Polygon2D" parent="TrackB/Room1/Walls" unique_id=1354909469]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, -400, 760, -400, 760, -220, 700, -220)
 
-[node name="Right1Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls"]
+[node name="Right1Shape" type="CollisionShape2D" parent="TrackB/Room1/Walls" unique_id=1887528698]
 position = Vector2(730, 310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Right1Look" type="Polygon2D" parent="TrackB/Room1/Walls"]
+[node name="Right1Look" type="Polygon2D" parent="TrackB/Room1/Walls" unique_id=1602186936]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, 220, 760, 220, 760, 400, 700, 400)
 
-[node name="Corridor" type="Node2D" parent="TrackB/Room1"]
+[node name="Corridor" type="Node2D" parent="TrackB/Room1" unique_id=963678678]
 
-[node name="CorridorFloor" type="Polygon2D" parent="TrackB/Room1/Corridor"]
+[node name="CorridorFloor" type="Polygon2D" parent="TrackB/Room1/Corridor" unique_id=452494479]
 color = Color(0.16, 0.216, 0.304, 1)
 polygon = PackedVector2Array(760, -220, 1160, -220, 1160, 220, 760, 220)
 
-[node name="CorridorWalls" type="StaticBody2D" parent="TrackB/Room1/Corridor"]
+[node name="CorridorWalls" type="StaticBody2D" parent="TrackB/Room1/Corridor" unique_id=1491673046]
 
-[node name="CTopShape" type="CollisionShape2D" parent="TrackB/Room1/Corridor/CorridorWalls"]
+[node name="CTopShape" type="CollisionShape2D" parent="TrackB/Room1/Corridor/CorridorWalls" unique_id=1477957655]
 position = Vector2(960, -250)
 shape = SubResource("RectangleShape2D_corr")
 
-[node name="CTopLook" type="Polygon2D" parent="TrackB/Room1/Corridor/CorridorWalls"]
+[node name="CTopLook" type="Polygon2D" parent="TrackB/Room1/Corridor/CorridorWalls" unique_id=91727298]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(760, -280, 1160, -280, 1160, -220, 760, -220)
 
-[node name="CBottomShape" type="CollisionShape2D" parent="TrackB/Room1/Corridor/CorridorWalls"]
+[node name="CBottomShape" type="CollisionShape2D" parent="TrackB/Room1/Corridor/CorridorWalls" unique_id=126542640]
 position = Vector2(960, 250)
 shape = SubResource("RectangleShape2D_corr")
 
-[node name="CBottomLook" type="Polygon2D" parent="TrackB/Room1/Corridor/CorridorWalls"]
+[node name="CBottomLook" type="Polygon2D" parent="TrackB/Room1/Corridor/CorridorWalls" unique_id=1315370351]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(760, 220, 1160, 220, 1160, 280, 760, 280)
 
-[node name="Door" type="StaticBody2D" parent="TrackB/Room1"]
+[node name="Door" type="StaticBody2D" parent="TrackB/Room1" unique_id=1515806100]
 script = ExtResource("8_door")
 
-[node name="Shape" type="CollisionShape2D" parent="TrackB/Room1/Door"]
+[node name="Shape" type="CollisionShape2D" parent="TrackB/Room1/Door" unique_id=1356748386]
 position = Vector2(730, 0)
 shape = SubResource("RectangleShape2D_plug")
 
-[node name="Look" type="Polygon2D" parent="TrackB/Room1/Door"]
+[node name="Look" type="Polygon2D" parent="TrackB/Room1/Door" unique_id=1164615142]
 color = Color(0.85, 0.4, 0.3, 0.92)
 polygon = PackedVector2Array(700, -220, 760, -220, 760, 220, 700, 220)
 
-[node name="Spawn" type="Marker2D" parent="TrackB/Room1" groups=["side_spawn_1"]]
+[node name="Spawn" type="Marker2D" parent="TrackB/Room1" unique_id=1425023486 groups=["side_spawn_1"]]
 position = Vector2(-450, 150)
 
-[node name="Title" type="Label" parent="TrackB/Room1"]
-layout_mode = 0
-offset_left = -300
-offset_top = -370
-offset_right = 300
-offset_bottom = -280
-theme_override_font_sizes/font_size = 80
-horizontal_alignment = 1
-text = "ROOM 1"
+[node name="Title" type="Label" parent="TrackB/Room1" unique_id=1992944275]
 modulate = Color(1, 1, 1, 0.3)
+offset_left = -300.0
+offset_top = -370.0
+offset_right = 300.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 80
+text = "ROOM 1"
+horizontal_alignment = 1
 
-[node name="Station" parent="TrackB/Room1" instance=ExtResource("5_trigger")]
+[node name="Station" parent="TrackB/Room1" unique_id=1336865846 instance=ExtResource("5_trigger")]
 position = Vector2(150, -120)
 puzzle_scene = ExtResource("13_ring")
 prompt_label = NodePath("Prompt")
 
-[node name="Name" type="Label" parent="TrackB/Room1/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = 70
-offset_right = 200
-offset_bottom = 140
+[node name="Name" type="Label" parent="TrackB/Room1/Station" unique_id=929375709]
+offset_left = -200.0
+offset_top = 70.0
+offset_right = 200.0
+offset_bottom = 140.0
 theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
 text = "Rings"
-
-[node name="Prompt" type="Label" parent="TrackB/Room1/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = -170
-offset_right = 200
-offset_bottom = -100
-theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "Press E"
 
-[node name="Room2" type="Node2D" parent="TrackB"]
+[node name="Prompt" type="Label" parent="TrackB/Room1/Station" unique_id=1588890330]
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = -100.0
+theme_override_font_sizes/font_size = 48
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="Room2" type="Node2D" parent="TrackB" unique_id=1048060086]
 position = Vector2(1920, 0)
 script = ExtResource("7_room")
 side = 1
-size = Vector2(1400, 800)
 
-[node name="Floor" type="Polygon2D" parent="TrackB/Room2"]
+[node name="Floor" type="Polygon2D" parent="TrackB/Room2" unique_id=925263692]
 color = Color(0.184, 0.248, 0.35, 1)
 polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
 
-[node name="Walls" type="StaticBody2D" parent="TrackB/Room2"]
+[node name="Walls" type="StaticBody2D" parent="TrackB/Room2" unique_id=1288204689]
 
-[node name="TopShape" type="CollisionShape2D" parent="TrackB/Room2/Walls"]
+[node name="TopShape" type="CollisionShape2D" parent="TrackB/Room2/Walls" unique_id=645245602]
 position = Vector2(0, -430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="TopLook" type="Polygon2D" parent="TrackB/Room2/Walls"]
+[node name="TopLook" type="Polygon2D" parent="TrackB/Room2/Walls" unique_id=1929953932]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
 
-[node name="BottomShape" type="CollisionShape2D" parent="TrackB/Room2/Walls"]
+[node name="BottomShape" type="CollisionShape2D" parent="TrackB/Room2/Walls" unique_id=1488668161]
 position = Vector2(0, 430)
 shape = SubResource("RectangleShape2D_long")
 
-[node name="BottomLook" type="Polygon2D" parent="TrackB/Room2/Walls"]
+[node name="BottomLook" type="Polygon2D" parent="TrackB/Room2/Walls" unique_id=827820945]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
 
-[node name="Left0Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls"]
+[node name="Left0Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls" unique_id=1798998471]
 position = Vector2(-730, -310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Left0Look" type="Polygon2D" parent="TrackB/Room2/Walls"]
+[node name="Left0Look" type="Polygon2D" parent="TrackB/Room2/Walls" unique_id=67783759]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, -400, -700, -400, -700, -220, -760, -220)
 
-[node name="Left1Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls"]
+[node name="Left1Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls" unique_id=1224310468]
 position = Vector2(-730, 310)
 shape = SubResource("RectangleShape2D_seg")
 
-[node name="Left1Look" type="Polygon2D" parent="TrackB/Room2/Walls"]
+[node name="Left1Look" type="Polygon2D" parent="TrackB/Room2/Walls" unique_id=1475159892]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(-760, 220, -700, 220, -700, 400, -760, 400)
 
-[node name="Right0Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls"]
+[node name="Right0Shape" type="CollisionShape2D" parent="TrackB/Room2/Walls" unique_id=2134985061]
 position = Vector2(730, 0)
 shape = SubResource("RectangleShape2D_full")
 
-[node name="Right0Look" type="Polygon2D" parent="TrackB/Room2/Walls"]
+[node name="Right0Look" type="Polygon2D" parent="TrackB/Room2/Walls" unique_id=152776136]
 color = Color(0.12, 0.12, 0.16, 1)
 polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
 
-[node name="Title" type="Label" parent="TrackB/Room2"]
-layout_mode = 0
-offset_left = -300
-offset_top = -370
-offset_right = 300
-offset_bottom = -280
-theme_override_font_sizes/font_size = 80
-horizontal_alignment = 1
-text = "ROOM 2"
+[node name="Title" type="Label" parent="TrackB/Room2" unique_id=164945205]
 modulate = Color(1, 1, 1, 0.3)
+offset_left = -300.0
+offset_top = -370.0
+offset_right = 300.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 80
+text = "ROOM 2"
+horizontal_alignment = 1
 
-[node name="Station" parent="TrackB/Room2" instance=ExtResource("5_trigger") groups=["final_station_1"]]
+[node name="Station" parent="TrackB/Room2" unique_id=1076408796 groups=["final_station_1"] instance=ExtResource("5_trigger")]
 position = Vector2(150, -120)
 puzzle_scene = ExtResource("12_maze")
 prompt_label = NodePath("Prompt")
 
-[node name="Name" type="Label" parent="TrackB/Room2/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = 70
-offset_right = 200
-offset_bottom = 140
+[node name="Name" type="Label" parent="TrackB/Room2/Station" unique_id=2110741904]
+offset_left = -200.0
+offset_top = 70.0
+offset_right = 200.0
+offset_bottom = 140.0
 theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
 text = "Maze"
-
-[node name="Prompt" type="Label" parent="TrackB/Room2/Station"]
-layout_mode = 0
-offset_left = -200
-offset_top = -170
-offset_right = 200
-offset_bottom = -100
-theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="TrackB/Room2/Station" unique_id=483766926]
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = -100.0
+theme_override_font_sizes/font_size = 48
 text = "Press E"
+horizontal_alignment = 1
 
-[node name="Players" type="Node2D" parent="."]
+[node name="Players" type="Node2D" parent="." unique_id=661779980]
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("res://scenes/round_fella.tscn")
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1814600628]
+_spawnable_scenes = PackedStringArray("uid://dx3bb1jqx5hqg")
 spawn_path = NodePath("../Players")
 script = ExtResource("3_spawner")
 network_player = ExtResource("4_player")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=105272075]
 
-[node name="HighLevelUI" parent="UI" instance=ExtResource("6_ui")]
+[node name="HighLevelUI" parent="UI" unique_id=1955141239 instance=ExtResource("6_ui")]
 
-[connection signal="puzzle_completed" from="TrackA/Room1/Station" to="TrackA/Room1/Door" method="unlock"]
+[connection signal="puzzle_completed" from="TrackA/Room2/Station2" to="TrackA/Room1/Door" method="unlock"]
 [connection signal="puzzle_completed" from="TrackB/Room1/Station" to="TrackB/Room1/Door" method="unlock"]
