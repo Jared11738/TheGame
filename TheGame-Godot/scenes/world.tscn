@@ -146,11 +146,107 @@ offset_right = 300.0
 offset_bottom = -280.0
 theme_override_font_sizes/font_size = 80
 text = "ROOM 1"
+<<<<<<< HEAD
 horizontal_alignment = 1
 
 [node name="Station" parent="TrackA/Room1" unique_id=850057191 groups=["final_station_0"] instance=ExtResource("5_trigger")]
 position = Vector2(330, -122)
 puzzle_scene = ExtResource("11_pipe")
+=======
+modulate = Color(1, 1, 1, 0.3)
+
+[node name="Station" parent="TrackA/Room1" instance=ExtResource("5_trigger")]
+position = Vector2(150, -120)
+puzzle_scene = ExtResource("11_pipe")
+prompt_label = NodePath("Prompt")
+
+[node name="Name" type="Label" parent="TrackA/Room1/Station"]
+layout_mode = 0
+offset_left = -200
+offset_top = 70
+offset_right = 200
+offset_bottom = 140
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Pipes"
+
+[node name="Prompt" type="Label" parent="TrackA/Room1/Station"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Press E"
+
+[node name="Room2" type="Node2D" parent="TrackA"]
+position = Vector2(1920, 0)
+script = ExtResource("7_room")
+side = 0
+size = Vector2(1400, 800)
+
+[node name="Floor" type="Polygon2D" parent="TrackA/Room2"]
+color = Color(0.368, 0.304, 0.221, 1)
+polygon = PackedVector2Array(-700, -400, 700, -400, 700, 400, -700, 400)
+
+[node name="Walls" type="StaticBody2D" parent="TrackA/Room2"]
+
+[node name="TopShape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
+position = Vector2(0, -430)
+shape = SubResource("RectangleShape2D_long")
+
+[node name="TopLook" type="Polygon2D" parent="TrackA/Room2/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, -460, 760, -460, 760, -400, -760, -400)
+
+[node name="BottomShape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
+position = Vector2(0, 430)
+shape = SubResource("RectangleShape2D_long")
+
+[node name="BottomLook" type="Polygon2D" parent="TrackA/Room2/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, 400, 760, 400, 760, 460, -760, 460)
+
+[node name="Left0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
+position = Vector2(-730, -310)
+shape = SubResource("RectangleShape2D_seg")
+
+[node name="Left0Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, -400, -700, -400, -700, -220, -760, -220)
+
+[node name="Left1Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
+position = Vector2(-730, 310)
+shape = SubResource("RectangleShape2D_seg")
+
+[node name="Left1Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-760, 220, -700, 220, -700, 400, -760, 400)
+
+[node name="Right0Shape" type="CollisionShape2D" parent="TrackA/Room2/Walls"]
+position = Vector2(730, 0)
+shape = SubResource("RectangleShape2D_full")
+
+[node name="Right0Look" type="Polygon2D" parent="TrackA/Room2/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(700, -400, 760, -400, 760, 400, 700, 400)
+
+[node name="Title" type="Label" parent="TrackA/Room2"]
+layout_mode = 0
+offset_left = -300
+offset_top = -370
+offset_right = 300
+offset_bottom = -280
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+text = "ROOM 2"
+modulate = Color(1, 1, 1, 0.3)
+
+[node name="Station" parent="TrackA/Room2" instance=ExtResource("5_trigger") groups=["final_station_0"]]
+position = Vector2(150, -120)
+puzzle_scene = ExtResource("10_stick")
+>>>>>>> e6eb9de2a26ae663efb4e9c5282cb3a259dad819
 prompt_label = NodePath("Prompt")
 
 [node name="Name" type="Label" parent="TrackA/Room1/Station" unique_id=16641370]
@@ -159,7 +255,20 @@ offset_top = 70.0
 offset_right = 200.0
 offset_bottom = 140.0
 theme_override_font_sizes/font_size = 48
+<<<<<<< HEAD
 text = "Pipes"
+=======
+horizontal_alignment = 1
+text = "Sticks"
+
+[node name="Prompt" type="Label" parent="TrackA/Room2/Station"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+>>>>>>> e6eb9de2a26ae663efb4e9c5282cb3a259dad819
 horizontal_alignment = 1
 
 [node name="Prompt" type="Label" parent="TrackA/Room1/Station" unique_id=1966525464]
