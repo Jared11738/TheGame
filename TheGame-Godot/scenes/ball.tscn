@@ -7,13 +7,13 @@ friction = 0.1
 bounce = 0.95
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
-radius = 45.0
+radius = 28.0
 
 [node name="Ball" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_ball")
 gravity_scale = 0.0
-linear_damp = 0.7
-angular_damp = 1.0
+linear_damp = 0.2
+angular_damp = 0.4
 script = ExtResource("1_ball")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
