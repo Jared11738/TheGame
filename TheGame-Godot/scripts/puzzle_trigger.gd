@@ -11,6 +11,7 @@ extends Area2D
 signal puzzle_completed
 
 @export var puzzle_scene: PackedScene     ## e.g. sliding_puzzle.tscn (Control root with sliding_puzzle.gd)
+@export var puzzle_id: String = ""      ## "ring", "pipe", "maze" or "stick": hooks the puzzle into the lying game (game_state.gd)
 @export var prompt_label: Label           ## optional "Press E" label that shows while the player is inside
 @export var one_time_only: bool = true    ## lock the trigger after it's solved
 @export var pause_world: bool = false     ## true = freeze the whole game while the puzzle is open (old behaviour)
@@ -79,6 +80,8 @@ func _open_puzzle() -> void:
 	layer.add_child(center)
 
 	var puzzle := puzzle_scene.instantiate()
+	if puzzle_id != "":
+		GameState.attach_puzzle(puzzle_id, puzzle)
 	center.add_child(puzzle)
 	if puzzle.has_signal("solved"):
 		puzzle.solved.connect(_on_puzzle_solved)
