@@ -154,7 +154,7 @@ modulate = Color(1, 1, 1, 0.3)
 
 [node name="Station" parent="TrackA/Room1" instance=ExtResource("5_trigger")]
 position = Vector2(150, -120)
-puzzle_scene = ExtResource("10_stick")
+puzzle_scene = ExtResource("11_pipe")
 prompt_label = NodePath("Prompt")
 
 [node name="Name" type="Label" parent="TrackA/Room1/Station"]
@@ -165,7 +165,7 @@ offset_right = 200
 offset_bottom = 140
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "Sticks"
+text = "Pipes"
 
 [node name="Prompt" type="Label" parent="TrackA/Room1/Station"]
 layout_mode = 0
@@ -242,7 +242,7 @@ modulate = Color(1, 1, 1, 0.3)
 
 [node name="Station" parent="TrackA/Room2" instance=ExtResource("5_trigger") groups=["final_station_0"]]
 position = Vector2(150, -120)
-puzzle_scene = ExtResource("11_pipe")
+puzzle_scene = ExtResource("10_stick")
 prompt_label = NodePath("Prompt")
 
 [node name="Name" type="Label" parent="TrackA/Room2/Station"]
@@ -253,7 +253,7 @@ offset_right = 200
 offset_bottom = 140
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
-text = "Pipes"
+text = "Sticks"
 
 [node name="Prompt" type="Label" parent="TrackA/Room2/Station"]
 layout_mode = 0
