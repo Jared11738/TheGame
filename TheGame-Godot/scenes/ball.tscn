@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://scripts/ball.gd" id="1_ball"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
-friction = 0.3
-bounce = 0.7
+friction = 0.1
+bounce = 0.95
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
 radius = 45.0
@@ -12,8 +12,8 @@ radius = 45.0
 [node name="Ball" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_ball")
 gravity_scale = 0.0
-linear_damp = 2.0
-angular_damp = 2.0
+linear_damp = 0.7
+angular_damp = 1.0
 script = ExtResource("1_ball")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
