@@ -18,11 +18,11 @@ offset_bottom = 40.0
 
 [node name="Server" type="Button" parent="VBoxContainer" unique_id=1402419604]
 layout_mode = 2
-text = "server"
+text = "Host (Side A)"
 
 [node name="Client" type="Button" parent="VBoxContainer" unique_id=291957912]
 layout_mode = 2
-text = "client"
+text = "Join (Side B)"
 
 [connection signal="pressed" from="VBoxContainer/Server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="VBoxContainer/Client" to="." method="_on_client_pressed"]

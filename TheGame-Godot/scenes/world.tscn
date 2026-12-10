@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/stage_camera.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://p3f74ikq1nks" path="res://scripts/high_level_multiplayer_spawner.gd" id="3_spawner"]
+[ext_resource type="PackedScene" uid="uid://dx3bb1jqx5hqg" path="res://scenes/round_fella.tscn" id="4_player"]
+[ext_resource type="PackedScene" uid="uid://bkcmc0jwok7pe" path="res://scenes/puzzle_trigger.tscn" id="5_trigger"]
+[ext_resource type="PackedScene" uid="uid://bcexvptchedqt" path="res://scenes/high_level_ui.tscn" id="6_ui"]
+[ext_resource type="PackedScene" uid="uid://lfy6cnmousxu" path="res://scenes/pipe_puzzle.tscn" id="7_pipe"]
+[ext_resource type="PackedScene" uid="uid://cuvh67tyyr2ff" path="res://scenes/stick_puzzle.tscn" id="8_stick"]
+[ext_resource type="PackedScene" uid="uid://bgrkb3soxrgad" path="res://scenes/word_maze.tscn" id="9_maze"]
+[ext_resource type="PackedScene" path="res://scenes/celestial_ring_puzzle.tscn" id="10_ring"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer"]
+size = Vector2(60, 1020)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar"]
+size = Vector2(870, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glass"]
+size = Vector2(20, 900)
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="StageCamera" type="Camera2D" parent="."]
+script = ExtResource("2_camera")
+stage_rect = Rect2(-1150, -560, 2300, 1120)
+
+[node name="Chasm" type="Polygon2D" parent="."]
+color = Color(0.02, 0.03, 0.06, 1)
+polygon = PackedVector2Array(-250, -510, 250, -510, 250, 510, -250, 510)
+
+[node name="SideA" type="Node2D" parent="."]
+position = Vector2(-650, 0)
+
+[node name="Floor" type="Polygon2D" parent="SideA"]
+color = Color(0.4, 0.33, 0.24, 1)
+polygon = PackedVector2Array(-400, -450, 400, -450, 400, 450, -400, 450)
+
+[node name="Walls" type="StaticBody2D" parent="SideA"]
+
+[node name="OuterShape" type="CollisionShape2D" parent="SideA/Walls"]
+position = Vector2(-430, 0)
+shape = SubResource("RectangleShape2D_outer")
+
+[node name="OuterLook" type="Polygon2D" parent="SideA/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-460, -510, -400, -510, -400, 510, -460, 510)
+
+[node name="TopShape" type="CollisionShape2D" parent="SideA/Walls"]
+position = Vector2(-25, -480)
+shape = SubResource("RectangleShape2D_bar")
+
+[node name="TopLook" type="Polygon2D" parent="SideA/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-460, -510, 410, -510, 410, -450, -460, -450)
+
+[node name="BottomShape" type="CollisionShape2D" parent="SideA/Walls"]
+position = Vector2(-25, 480)
+shape = SubResource("RectangleShape2D_bar")
+
+[node name="BottomLook" type="Polygon2D" parent="SideA/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-460, 450, 410, 450, 410, 510, -460, 510)
+
+[node name="Window" type="StaticBody2D" parent="SideA"]
+
+[node name="GlassShape" type="CollisionShape2D" parent="SideA/Window"]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_glass")
+
+[node name="GlassLook" type="Polygon2D" parent="SideA/Window"]
+color = Color(0.7, 0.85, 1, 0.22)
+polygon = PackedVector2Array(390, -450, 410, -450, 410, 450, 390, 450)
+
+[node name="Spawn" type="Marker2D" parent="SideA" groups=["side_spawn_0"]]
+position = Vector2(0, 250)
+
+[node name="Title" type="Label" parent="SideA"]
+layout_mode = 0
+offset_left = -300
+offset_top = -430
+offset_right = 300
+offset_bottom = -330
+theme_override_font_sizes/font_size = 90
+horizontal_alignment = 1
+text = "SIDE A"
+modulate = Color(1, 1, 1, 0.35)
+
+[node name="PipeStation" parent="SideA" instance=ExtResource("5_trigger")]
+position = Vector2(-200, -150)
+puzzle_scene = ExtResource("7_pipe")
+prompt_label = NodePath("Prompt")
+
+[node name="Name" type="Label" parent="SideA/PipeStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = 70
+offset_right = 200
+offset_bottom = 140
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Pipes"
+
+[node name="Prompt" type="Label" parent="SideA/PipeStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Press E"
+
+[node name="StickStation" parent="SideA" instance=ExtResource("5_trigger")]
+position = Vector2(200, -150)
+puzzle_scene = ExtResource("8_stick")
+prompt_label = NodePath("Prompt")
+
+[node name="Name" type="Label" parent="SideA/StickStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = 70
+offset_right = 200
+offset_bottom = 140
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Sticks"
+
+[node name="Prompt" type="Label" parent="SideA/StickStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Press E"
+
+[node name="SideB" type="Node2D" parent="."]
+position = Vector2(650, 0)
+
+[node name="Floor" type="Polygon2D" parent="SideB"]
+color = Color(0.2, 0.27, 0.38, 1)
+polygon = PackedVector2Array(-400, -450, 400, -450, 400, 450, -400, 450)
+
+[node name="Walls" type="StaticBody2D" parent="SideB"]
+
+[node name="OuterShape" type="CollisionShape2D" parent="SideB/Walls"]
+position = Vector2(430, 0)
+shape = SubResource("RectangleShape2D_outer")
+
+[node name="OuterLook" type="Polygon2D" parent="SideB/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(400, -510, 460, -510, 460, 510, 400, 510)
+
+[node name="TopShape" type="CollisionShape2D" parent="SideB/Walls"]
+position = Vector2(25, -480)
+shape = SubResource("RectangleShape2D_bar")
+
+[node name="TopLook" type="Polygon2D" parent="SideB/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-410, -510, 460, -510, 460, -450, -410, -450)
+
+[node name="BottomShape" type="CollisionShape2D" parent="SideB/Walls"]
+position = Vector2(25, 480)
+shape = SubResource("RectangleShape2D_bar")
+
+[node name="BottomLook" type="Polygon2D" parent="SideB/Walls"]
+color = Color(0.12, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-410, 450, 460, 450, 460, 510, -410, 510)
+
+[node name="Window" type="StaticBody2D" parent="SideB"]
+
+[node name="GlassShape" type="CollisionShape2D" parent="SideB/Window"]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_glass")
+
+[node name="GlassLook" type="Polygon2D" parent="SideB/Window"]
+color = Color(0.7, 0.85, 1, 0.22)
+polygon = PackedVector2Array(-410, -450, -390, -450, -390, 450, -410, 450)
+
+[node name="Spawn" type="Marker2D" parent="SideB" groups=["side_spawn_1"]]
+position = Vector2(0, 250)
+
+[node name="Title" type="Label" parent="SideB"]
+layout_mode = 0
+offset_left = -300
+offset_top = -430
+offset_right = 300
+offset_bottom = -330
+theme_override_font_sizes/font_size = 90
+horizontal_alignment = 1
+text = "SIDE B"
+modulate = Color(1, 1, 1, 0.35)
+
+[node name="RingStation" parent="SideB" instance=ExtResource("5_trigger")]
+position = Vector2(-200, -150)
+puzzle_scene = ExtResource("10_ring")
+prompt_label = NodePath("Prompt")
+
+[node name="Name" type="Label" parent="SideB/RingStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = 70
+offset_right = 200
+offset_bottom = 140
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Rings"
+
+[node name="Prompt" type="Label" parent="SideB/RingStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Press E"
+
+[node name="MazeStation" parent="SideB" instance=ExtResource("5_trigger")]
+position = Vector2(200, -150)
+puzzle_scene = ExtResource("9_maze")
+prompt_label = NodePath("Prompt")
+
+[node name="Name" type="Label" parent="SideB/MazeStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = 70
+offset_right = 200
+offset_bottom = 140
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Maze"
+
+[node name="Prompt" type="Label" parent="SideB/MazeStation"]
+layout_mode = 0
+offset_left = -200
+offset_top = -170
+offset_right = 200
+offset_bottom = -100
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+text = "Press E"
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://scenes/round_fella.tscn")
+spawn_path = NodePath("../Players")
+script = ExtResource("3_spawner")
+network_player = ExtResource("4_player")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HighLevelUI" parent="UI" instance=ExtResource("6_ui")]
