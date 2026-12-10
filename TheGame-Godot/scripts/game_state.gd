@@ -15,6 +15,8 @@ signal coins_changed(coins: int)
 signal partner_fooled(step: int, reward: int)
 
 const FOOL_REWARD: int = 3
+## Seconds the players must spend talking before they can answer the question.
+const DISCUSS_SECONDS: int = 10
 
 ## step -> the choices the player can tell the partner
 const CHOICES := {
@@ -42,7 +44,7 @@ var _arrived_local: bool = false     # my player walked into the next room
 var _arrived_partner: bool = false   # the partner's player did too
 var _asked: bool = false             # the "did they lie?" question was shown
 var _question_panel: PanelContainer
-var _my_guess: bool = false
+var suspects_lied: bool = false      # what I decided about my partner (kept private)
 var _layer: CanvasLayer
 var _coin_label: Label
 var _told_label: Label
@@ -246,7 +248,7 @@ func _show_toast(text: String) -> void:
 
 # --------------------------------------------------------------- "did they lie?"
 ## When BOTH players have walked into their next room, each is asked whether they
-## think the partner lied. The partner's machine knows the answer and replies.
+## think the partner lied. They are encouraged to talk first and are never told whether they were right.
 
 func _maybe_ask() -> void:
 	var alone: bool = multiplayer.get_peers().is_empty()   # one-window testing
@@ -265,64 +267,59 @@ func _show_question() -> void:
 	box.add_theme_constant_override("separation", 14)
 	_question_panel.add_child(box)
 	var text := Label.new()
-	text.text = "You both made it to the next room.\nDo you think your partner lied to you?"
-	text.add_theme_font_size_override("font_size", 28)
+	text.text = _question_text()
+	text.add_theme_font_size_override("font_size", 26)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(text)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 24)
 	box.add_child(row)
+	var buttons: Array[Button] = []
 	for answer in [true, false]:
 		var b := Button.new()
-		b.text = "Yes, they lied" if answer else "No, they were honest"
-		b.custom_minimum_size = Vector2(200, 50)
+		b.text = "I think they lied" if answer else "I think they were honest"
+		b.custom_minimum_size = Vector2(230, 50)
+		b.disabled = true
 		b.pressed.connect(_on_guess.bind(answer))
 		row.add_child(b)
+		buttons.append(b)
 	_layer.add_child(_question_panel)
 	_question_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	# Make them talk first: the answer buttons unlock after a short countdown.
+	var hint := text.text
+	for left in range(DISCUSS_SECONDS, 0, -1):
+		text.text = "%s\n\n(Talk it over first... %d)" % [hint, left]
+		await get_tree().create_timer(1.0).timeout
+		if not is_instance_valid(_question_panel):
+			return
+	text.text = hint
+	for b in buttons:
+		b.disabled = false
 
 
+func _question_text() -> String:
+	var lines: Array[String] = ["You both made it to the next room.", "Time to talk to each other!"]
+	for step in told:
+		lines.append("Your partner told you: %s" % _describe(step, told[step]))
+	lines.append("Ask them why. Ask what they got. Do their answers add up?")
+	lines.append("Then decide: did they lie to you?")
+	return "\n".join(lines)
+
+
+## Only I get to know what I decided. Nobody is told whether it was right.
 func _on_guess(thinks_lied: bool) -> void:
-	_my_guess = thinks_lied
+	suspects_lied = thinks_lied
 	_question_panel.queue_free()
 	var player := _local_player()
 	if player != null:
 		player.set("input_locked", false)
-	for id in multiplayer.get_peers():
-		_receive_guess.rpc_id(id, thinks_lied)
-	if multiplayer.get_peers().is_empty():
-		_show_toast("(no partner connected to check your guess)")
-
-
-## Did I lie about anything so far?
-func _i_lied() -> bool:
-	for step in claim:
-		if truth.has(step) and claim[step] != truth[step]:
-			return true
-	return false
 
 
 @rpc("any_peer", "call_remote", "reliable")
 func _receive_arrived() -> void:
 	_arrived_partner = true
 	_maybe_ask()
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _receive_guess(thinks_lied: bool) -> void:
-	var lied := _i_lied()
-	_receive_verdict.rpc_id(multiplayer.get_remote_sender_id(), lied)
-	var thought := "you lied" if thinks_lied else "you were honest"
-	var right := "right" if thinks_lied == lied else "wrong"
-	_show_toast("Your partner thinks %s. They are %s." % [thought, right])
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _receive_verdict(lied: bool) -> void:
-	var fact := "lied to you" if lied else "was honest with you"
-	var verdict := "You were right!" if lied == _my_guess else "You were wrong."
-	_show_toast("%s Your partner %s." % [verdict, fact])
 
 
 func _local_player() -> Node2D:
