@@ -38,6 +38,11 @@ var told: Dictionary = {}       # step -> what my partner told me
 var followed: Dictionary = {}   # step -> what my partner did with my claim (received)
 var paid: Dictionary = {}       # step -> true once rewarded
 
+var _arrived_local: bool = false     # my player walked into the next room
+var _arrived_partner: bool = false   # the partner's player did too
+var _asked: bool = false             # the "did they lie?" question was shown
+var _question_panel: PanelContainer
+var _my_guess: bool = false
 var _layer: CanvasLayer
 var _coin_label: Label
 var _told_label: Label
@@ -47,6 +52,22 @@ var _claim_panel: PanelContainer
 
 func _ready() -> void:
 	_build_hud()
+
+
+func _process(_delta: float) -> void:
+	if _arrived_local:
+		return
+	var player := _local_player()
+	if player == null:
+		return
+	for room in get_tree().get_nodes_in_group("rooms"):
+		var r := room as PuzzleRoom
+		if r.get_index() > 0 and r.get_rect().has_point(player.global_position):
+			_arrived_local = true
+			for id in multiplayer.get_peers():
+				_receive_arrived.rpc_id(id)
+			_maybe_ask()
+			return
 
 
 # --------------------------------------------------------------- puzzle hooks
@@ -221,3 +242,91 @@ func _show_toast(text: String) -> void:
 	_toast.position.y = 90.0
 	await get_tree().create_timer(4.5).timeout
 	_toast.hide()
+
+
+# --------------------------------------------------------------- "did they lie?"
+## When BOTH players have walked into their next room, each is asked whether they
+## think the partner lied. The partner's machine knows the answer and replies.
+
+func _maybe_ask() -> void:
+	var alone: bool = multiplayer.get_peers().is_empty()   # one-window testing
+	if _asked or not _arrived_local or not (_arrived_partner or alone):
+		return
+	_asked = true
+	_show_question()
+
+
+func _show_question() -> void:
+	var player := _local_player()
+	if player != null:
+		player.set("input_locked", true)
+	_question_panel = PanelContainer.new()
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 14)
+	_question_panel.add_child(box)
+	var text := Label.new()
+	text.text = "You both made it to the next room.\nDo you think your partner lied to you?"
+	text.add_theme_font_size_override("font_size", 28)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(text)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	box.add_child(row)
+	for answer in [true, false]:
+		var b := Button.new()
+		b.text = "Yes, they lied" if answer else "No, they were honest"
+		b.custom_minimum_size = Vector2(200, 50)
+		b.pressed.connect(_on_guess.bind(answer))
+		row.add_child(b)
+	_layer.add_child(_question_panel)
+	_question_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+
+
+func _on_guess(thinks_lied: bool) -> void:
+	_my_guess = thinks_lied
+	_question_panel.queue_free()
+	var player := _local_player()
+	if player != null:
+		player.set("input_locked", false)
+	for id in multiplayer.get_peers():
+		_receive_guess.rpc_id(id, thinks_lied)
+	if multiplayer.get_peers().is_empty():
+		_show_toast("(no partner connected to check your guess)")
+
+
+## Did I lie about anything so far?
+func _i_lied() -> bool:
+	for step in claim:
+		if truth.has(step) and claim[step] != truth[step]:
+			return true
+	return false
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _receive_arrived() -> void:
+	_arrived_partner = true
+	_maybe_ask()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _receive_guess(thinks_lied: bool) -> void:
+	var lied := _i_lied()
+	_receive_verdict.rpc_id(multiplayer.get_remote_sender_id(), lied)
+	var thought := "you lied" if thinks_lied else "you were honest"
+	var right := "right" if thinks_lied == lied else "wrong"
+	_show_toast("Your partner thinks %s. They are %s." % [thought, right])
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _receive_verdict(lied: bool) -> void:
+	var fact := "lied to you" if lied else "was honest with you"
+	var verdict := "You were right!" if lied == _my_guess else "You were wrong."
+	_show_toast("%s Your partner %s." % [verdict, fact])
+
+
+func _local_player() -> Node2D:
+	for p in get_tree().get_nodes_in_group("player"):
+		if p.is_multiplayer_authority():
+			return p as Node2D
+	return null
